@@ -1,0 +1,714 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Virtual Patient: student guide</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/guide.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-b5d6a981.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-e6b46dac.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Virtual Patient: student guide</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/room-phone.png" alt="Your visit in the exam room, on a phone."><span class="img-wrapper"><img src="shots/room-phone.png" alt="Your visit in the exam room, on a phone."></span></label></p>
+<p>The Virtual Patient Clinic lets you practice talking with a patient. You speak out loud (or type), the patient answers, and you can examine them, order tests and prescribe. When you finish, you get feedback that points to the exact moments in your conversation.</p>
+<p>It was built at the BYU School of Medicine. It is a <strong>pilot</strong>. Two things to keep in mind:</p>
+<ul>
+<li>The patients are written cases. They are <strong>drafts awaiting review by School of Medicine faculty</strong>. Don’t treat what a patient says or what the feedback recommends as validated teaching.</li>
+<li>Things will go wrong now and then. When they do, tell us (see <a href="#when-something-goes-wrong">When something goes wrong</a>). That is how the pilot gets better.</li>
+</ul>
+<h2 id="what-a-visit-looks-like"><a class="header" href="#what-a-visit-looks-like">What a visit looks like</a></h2>
+<ol>
+<li><strong>Your schedule.</strong> You pick a patient. See <a href="#your-schedule">Your schedule</a>.</li>
+<li><strong>The door chart.</strong> You read why the patient came in and check your microphone. When you choose <strong>Enter the room</strong>, the clock starts. See <a href="#the-door-chart">The door chart</a>.</li>
+<li><strong>The room.</strong> You talk with the patient, examine them, order tests, prescribe, and keep private notes. See <a href="#the-room">The room</a>.</li>
+<li><strong>The wrap-up.</strong> You leave the room and give your summary, your differential, what the results mean, and your plan. See <a href="#the-wrap-up">The wrap-up</a>.</li>
+<li><strong>Feedback.</strong> You see what you asked and did, what you missed, and how your communication came across. See <a href="#your-feedback">Your feedback</a>.</li>
+</ol>
+<h2 id="practice-visits-and-assigned-visits"><a class="header" href="#practice-visits-and-assigned-visits">Practice visits and assigned visits</a></h2>
+<p>There are two kinds of visit.</p>
+<p><strong>Practice visits</strong> are not graded. Pick any patient in the practice clinic, as often as you like. Use them to try things.</p>
+<p><strong>Assigned visits</strong> come from your professor, as part of a class. They have a due date and a limited number of attempts, and they may have a time limit. Your professor may read your visit and review your score before you see the feedback.</p>
+<p>A patient assigned to you is not in the practice clinic while the assignment is open to you. It comes back to practice once the assignment closes. See <a href="#your-schedule">Your schedule</a>.</p>
+<h2 id="how-to-read-this-guide"><a class="header" href="#how-to-read-this-guide">How to read this guide</a></h2>
+<p>Each chapter starts with what to do, then explains why. If you are in a hurry, read <a href="#getting-started">Getting started</a>, <a href="#the-door-chart">The door chart</a> and <a href="#the-room">The room</a>, and skim the rest later.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="getting-started"><a class="header" href="#getting-started">Getting started</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/account-phone.png" alt="The My account page, where you choose your own password."><span class="img-wrapper"><img src="shots/account-phone.png" alt="The My account page, where you choose your own password."></span></label></p>
+<h2 id="sign-in"><a class="header" href="#sign-in">Sign in</a></h2>
+<ol>
+<li>Open the site in your browser. Your instructor will give you the address.</li>
+<li>Enter your email and password, then choose <strong>Sign in</strong>.</li>
+</ol>
+<p>In the pilot, an administrator makes your account and gives you a <strong>temporary password</strong>. Sign-in is by email and password.</p>
+<h2 id="choose-your-own-password"><a class="header" href="#choose-your-own-password">Choose your own password</a></h2>
+<p>The first time you sign in with a temporary password, the app takes you to <strong>My account</strong> and asks you to choose your own. Until you do, the rest of the app stays closed.</p>
+<ol>
+<li>Type the temporary password in <strong>Current password</strong>.</li>
+<li>Type your new password twice. It needs 8 or more characters.</li>
+<li>Choose <strong>Change password</strong>, then choose <strong>Go on to the app</strong>.</li>
+</ol>
+<p>You can come back here any time: tap your name at the top of the page (on a phone, open <strong>Menu</strong>, then your name).</p>
+<h2 id="put-it-on-your-phones-home-screen"><a class="header" href="#put-it-on-your-phones-home-screen">Put it on your phone’s home screen</a></h2>
+<p>Most students will use this on a phone. If you add it to your home screen, it opens full screen like an app, with no address bar. That gives the exam room the whole screen.</p>
+<p>On your schedule, a note offers this the first time:</p>
+<ul>
+<li><strong>iPhone or iPad (Safari):</strong> tap <strong>Share</strong> (the square with an arrow), then <strong>Add to Home Screen</strong>.</li>
+<li><strong>Android (Chrome):</strong> tap <strong>Install</strong> in the note.</li>
+<li>If you tap <strong>Not now</strong>, the note doesn’t come back on that device. You can still add the app yourself from your browser’s menu.</li>
+</ul>
+<p>On a computer there is nothing to install. Just use your browser.</p>
+<h2 id="allow-the-microphone"><a class="header" href="#allow-the-microphone">Allow the microphone</a></h2>
+<p>You talk to the patient out loud, so the browser needs permission to use your microphone. It asks the first time you test your microphone on the door chart. Choose <strong>Allow</strong>.</p>
+<ul>
+<li>The site must be opened at its <code>https://</code> address. Browsers block the microphone on plain <code>http://</code> pages.</li>
+<li>If you said no by mistake, see <a href="#when-something-goes-wrong">When something goes wrong</a>.</li>
+<li>You can always <strong>type</strong> to the patient instead. A missing microphone doesn’t stop you from doing a visit.</li>
+</ul>
+<h2 id="use-a-quiet-place"><a class="header" href="#use-a-quiet-place">Use a quiet place</a></h2>
+<p>The app turns your speech into text. It works best when you are in a quiet place and not too far from the microphone. A headset helps, and it is needed for hands-free mode (see <a href="#the-room">The room</a>).</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="your-schedule"><a class="header" href="#your-schedule">Your schedule</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/schedule-phone.png" alt="Your schedule: assigned patients on top, the practice clinic below."><span class="img-wrapper"><img src="shots/schedule-phone.png" alt="Your schedule: assigned patients on top, the practice clinic below."></span></label></p>
+<p>After you sign in, you land on <strong>Your schedule</strong>. (The same page is the <strong>Clinic</strong> link at the top.) It has two parts.</p>
+<h2 id="assigned-patients"><a class="header" href="#assigned-patients">Assigned patients</a></h2>
+<p>Each card is an assignment from one of your classes. It shows:</p>
+<ul>
+<li><strong>The patient</strong> and why they came in.</li>
+<li><strong>The due date</strong> (“Due Tue, Dec 8”) and its time. Past the due date it says <strong>Past due (late)</strong>.</li>
+<li><strong>Your best score so far</strong>, once feedback for an attempt has been released to you.</li>
+<li><strong>Your class and the assignment’s name</strong>, how many <strong>attempts are left</strong> (“1 of 2 attempts left”), and the time limit if there is one.</li>
+</ul>
+<p>The button on the card depends on where you are:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Button</th><th>What it means</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>See patient</strong></td><td>Go to the door chart to start an attempt.</td></tr>
+<tr><td><strong>See patient (late)</strong></td><td>The due date has passed. You can still do it, and it is marked late.</td></tr>
+<tr><td><strong>Resume</strong></td><td>You have an attempt open. Entering the room picks it up and doesn’t use another attempt.</td></tr>
+<tr><td><strong>Study report</strong></td><td>You saved this visit to study and haven’t come back yet. See <a href="#the-room">The room</a>.</td></tr>
+<tr><td><em>Completed</em> (no button)</td><td>You have no attempts left.</td></tr>
+</tbody>
+</table>
+</div>
+<p>An assignment can have an opening date. Until it opens, it isn’t on your schedule.</p>
+<h3 id="attempts-lateness-and-your-score"><a class="header" href="#attempts-lateness-and-your-score">Attempts, lateness and your score</a></h3>
+<ul>
+<li><strong>Entering the room uses an attempt.</strong> Resuming one you already have open doesn’t use another. An attempt that was closed for being left open, with nothing said in it, doesn’t count.</li>
+<li><strong>A late attempt is allowed.</strong> It is marked <strong>Late</strong> on your visit list, and your professor can see that.</li>
+<li><strong>The best attempt counts.</strong> If you do an assignment more than once, your highest score on it is the one used for the grade. A later, lower attempt doesn’t hurt you.</li>
+<li>Your professor can give a student an extension (a later due date, more attempts, or both). If you have one, your schedule shows your own due date and attempts.</li>
+</ul>
+<h2 id="the-practice-clinic"><a class="header" href="#the-practice-clinic">The practice clinic</a></h2>
+<p>Under your assigned patients is the <strong>Practice clinic</strong>. It is <strong>not graded</strong>, and you can come back as often as you like. Each patient shows as a <strong>Walk-in</strong>, with the time guide if the case has one.</p>
+<ul>
+<li><strong>See patient</strong> starts a new practice visit.</li>
+<li>If you saved a practice visit to study (see <a href="#the-room">The room</a>), the card shows <strong>Study report</strong> to go back to it, and <strong>Start a new visit</strong> to begin again instead.</li>
+</ul>
+<h3 id="why-isnt-my-assigned-patient-in-the-practice-clinic"><a class="header" href="#why-isnt-my-assigned-patient-in-the-practice-clinic">Why isn’t my assigned patient in the practice clinic?</a></h3>
+<p>While an assignment is open to you (it has opened, it isn’t past its due date, and you have an attempt left), that patient is kept out of the practice clinic. That way, practice doesn’t give you a head start on a graded visit. When the due date passes or you use your attempts, the patient shows up in practice.</p>
+<h2 id="install-note"><a class="header" href="#install-note">Install note</a></h2>
+<p>On a phone, the first time you open your schedule a note may offer to add the app to your home screen. See <a href="#getting-started">Getting started</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="the-door-chart"><a class="header" href="#the-door-chart">The door chart</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/door-chart-phone.png" alt="The door chart for an assigned visit, with the Enter the room button."><span class="img-wrapper"><img src="shots/door-chart-phone.png" alt="The door chart for an assigned visit, with the Enter the room button."></span></label></p>
+<p>Before a real visit, you look at the chart on the door. The app does the same. This is the screen you reach when you choose <strong>See patient</strong>.</p>
+<h2 id="what-to-do"><a class="header" href="#what-to-do">What to do</a></h2>
+<ol>
+<li>Read the chart.</li>
+<li>Choose <strong>Test microphone</strong> and say something. Check that the bar moves and the app says <strong>We can hear you.</strong> If you can’t use a microphone, skip this: you can type.</li>
+<li>Read <strong>Before you go in</strong>.</li>
+<li>Choose <strong>Enter the room</strong> when you are ready.</li>
+</ol>
+<p><strong>The clock starts when you enter.</strong> On an assigned visit, entering also uses one of your attempts (or resumes the one you have open).</p>
+<h2 id="what-is-on-the-chart"><a class="header" href="#what-is-on-the-chart">What is on the chart</a></h2>
+<ul>
+<li><strong>The patient:</strong> name, age, sex, and weight if the case gives one.</li>
+<li><strong>Reason for visit:</strong> why they came in.</li>
+<li><strong>Setting:</strong> where you are (clinic, emergency department and so on).</li>
+<li><strong>Triage vitals:</strong> the nurse’s numbers from the door. You can see them again in the room.</li>
+<li><strong>Nursing note:</strong> shown when the case has one.</li>
+<li><strong>Tests:</strong> on some cases the room has no list of tests. It says “No list: name the exams and tests you want”, and you search for what you want.</li>
+<li><strong>Time:</strong> the time limit, or <strong>Untimed</strong>.</li>
+</ul>
+<h2 id="before-you-go-in"><a class="header" href="#before-you-go-in">Before you go in</a></h2>
+<p>The list on the right of the chart (below it on a phone) tells you what this patient’s room offers. It changes with the case: some visits are history only, some add an exam, tests and prescribing, and some end with a wrap-up. Read it so you don’t look for a tab that isn’t there.</p>
+<p>On an assigned visit you also see a note with the assignment’s name and how many attempts you have left. If it is past due, it says your attempt will be marked late.</p>
+<p>If you wrote a reflection after an earlier attempt at the same assignment (or the same practice patient), it is shown back to you here: <strong>Last time you wrote:</strong>. See <a href="#your-feedback">Your feedback</a>.</p>
+<h2 id="microphone-check"><a class="header" href="#microphone-check">Microphone check</a></h2>
+<p>The check is only for you. It doesn’t save anything. If your device has more than one microphone, you can choose which one to use. If the browser says the microphone is blocked, see <a href="#when-something-goes-wrong">When something goes wrong</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="the-room"><a class="header" href="#the-room">The room</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/room-phone.png" alt="The exam room on a phone: the patient on top, the talk button, and the tabs below."><span class="img-wrapper"><img src="shots/room-phone.png" alt="The exam room on a phone: the patient on top, the talk button, and the tabs below."></span></label></p>
+<p>This is where the visit happens. You talk with the patient, and you can examine them, order tests and prescribe. The top bar shows the patient’s name and reason for visit, a clock, and <strong>End visit</strong>.</p>
+<h2 id="talk-to-the-patient"><a class="header" href="#talk-to-the-patient">Talk to the patient</a></h2>
+<p>The patient answers in a voice. You can speak or type.</p>
+<p><strong>To speak:</strong> hold the talk button while you talk, then let go to send.</p>
+<ul>
+<li>The button says <strong>Hold to talk (or hold space)</strong>. While you hold it, it says <strong>Release to send</strong>.</li>
+<li>On a computer, you can hold the <strong>space bar</strong> instead. It works anywhere on the page except in a text box or on a button you have selected.</li>
+<li>On a phone, you can open the patient full screen (see below) and <strong>press and hold anywhere</strong> on the screen to talk.</li>
+</ul>
+<p><strong>To type:</strong> use the box that says <strong>Or type a question…</strong> and choose <strong>Send</strong>. This is always there, and it is what to use if your microphone doesn’t work.</p>
+<p><strong>Hands-free:</strong> the <strong>Hands-free (use a headset)</strong> checkbox lets you just talk, with no button. Use it only with a headset. Without one, the microphone can pick up the patient’s own voice.</p>
+<p>If you have more than one microphone, a <strong>Microphone</strong> menu lets you choose.</p>
+<h3 id="what-the-patients-status-says"><a class="header" href="#what-the-patients-status-says">What the patient’s status says</a></h3>
+<p>Under the patient, a short line tells you whose turn it is:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>It says</th><th>It means</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Connecting…</strong></td><td>The voice link is starting. Wait a moment before you talk.</td></tr>
+<tr><td><strong>Your turn</strong></td><td>The patient is waiting for you.</td></tr>
+<tr><td><strong>Listening…</strong></td><td>The app is hearing you.</td></tr>
+<tr><td><strong>Maria is thinking…</strong></td><td>The patient is working out an answer. (The name is the patient’s.)</td></tr>
+<tr><td><strong>Maria is speaking</strong></td><td>The patient is talking.</td></tr>
+</tbody>
+</table>
+</div>
+<p>If the voice link drops and can’t reconnect, the line says so. Reload the page to try again.</p>
+<h3 id="if-you-pause-or-interrupt"><a class="header" href="#if-you-pause-or-interrupt">If you pause or interrupt</a></h3>
+<p>If you stop mid-question (“Do you take… any medications?”) and start again while the patient is still thinking, or in the first moment of their answer, the app treats it as one question, and the patient answers the whole thing. If you start talking later than that, it counts as an interruption. The patient’s reply stays in the transcript, and the patient may react to being cut off.</p>
+<h3 id="what-the-patient-tells-you"><a class="header" href="#what-the-patient-tells-you">What the patient tells you</a></h3>
+<p>Patients are written to behave like patients. Some things they say freely. Some they tell you only when you ask. Some they tell you only when you <strong>ask directly and have built rapport first</strong>: you introduced yourself, listened, and showed you care. Asking the right question without that trust may get a milder answer.</p>
+<p>Nothing in the room tells you which facts are held back. That is part of the practice. Your history score counts only what the patient actually told you.</p>
+<h2 id="see-and-hear-the-patient"><a class="header" href="#see-and-hear-the-patient">See and hear the patient</a></h2>
+<p>The patient is a video face or a picture. If the video can’t start on your device or network, you see an animated or still picture, a short note says so, and the conversation goes on.</p>
+<p>On a phone, the patient is a strip at the top. <strong>Tap the patient</strong> to open them full screen: you see the speech bubbles over them, and you can press and hold anywhere to talk. Choose <strong>Back to the room</strong> (or press Escape) to go back. The first few times, a caption under the patient says “Tap Maria for full screen”.</p>
+<p>Where your browser allows it, the screen stays awake while the visit is open.</p>
+<h2 id="the-tabs"><a class="header" href="#the-tabs">The tabs</a></h2>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/room-orders-phone.png" alt="The Orders tab on a phone."><span class="img-wrapper"><img src="shots/room-orders-phone.png" alt="The Orders tab on a phone."></span></label></p>
+<p>Below the patient are tabs. A tab only shows if the case has it, so you may see fewer. On a phone some have shorter names.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Tab</th><th>On a phone</th><th>What it is</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Transcript</strong></td><td>Transcript</td><td>Everything said, plus the exams, results and prescriptions. A number on the tab counts new replies and results since you last looked.</td></tr>
+<tr><td><strong>Exam &amp; orders</strong> (or <strong>Exam</strong>, or <strong>Orders</strong>)</td><td>Orders (or Exam)</td><td>Examine the patient and order tests.</td></tr>
+<tr><td><strong>Prescribe</strong></td><td>Rx</td><td>Prescribe a drug.</td></tr>
+<tr><td><strong>Pad</strong></td><td>Pad</td><td>Your private notes and working differential.</td></tr>
+</tbody>
+</table>
+</div>
+<h3 id="exam-and-orders"><a class="header" href="#exam-and-orders">Exam and orders</a></h3>
+<p>The menu is the same for every patient, so the menu itself never hints at the diagnosis.</p>
+<ul>
+<li><strong>Search tests and exams</strong> finds a test by name or by what’s inside it. For example, <em>ferritin</em> finds iron studies.</li>
+<li>Tests are in cards by type (physical exam, hematology, imaging and so on). Tap a card to open it, then tap an item to order it. Once three cards are open, <strong>Collapse all</strong> appears.</li>
+<li>An item you ordered is marked <strong>✓ Ordered</strong>, so you can see what you have done.</li>
+<li>A few tests need another one first (a blood count before a specialized blood test, for example). If so, the room says “Order … first.” Ordering the first test clears it.</li>
+<li>The newest result shows at the top of the tab, and every result is also in the transcript. A result says <strong>Result back</strong> (or <strong>Preliminary result</strong>) and marks values that fall outside the normal range with <strong>Out of range</strong>. Depending on the case, lab results show each value with its range and a flag, or just the values.</li>
+<li>Imaging results show their images, once you order them.</li>
+<li>On some cases there is no list: the box says <strong>Order an exam or test</strong>, and you type what you want. Matches show after three letters.</li>
+<li>Some results are not back right away. The transcript says “Sent. The result comes back at your follow-up visit.” You get them when you come back (see <a href="#save-and-study-and-the-follow-up-visit">Save and study</a>).</li>
+</ul>
+<p><strong>Cost matters, a little.</strong> Each case has a test budget, based on Medicare prices. Ordering extra tests is free until your total goes over the budget. Then points come off. The room doesn’t show your running total. The feedback shows what you ordered and what it cost. See <a href="#your-feedback">Your feedback</a>.</p>
+<h3 id="prescribe"><a class="header" href="#prescribe">Prescribe</a></h3>
+<ol>
+<li>In <strong>Find a drug</strong>, type at least two letters: a drug’s name, another name for it, or its class.</li>
+<li>Choose the drug.</li>
+<li>Fill in <strong>Dose</strong> (a number), <strong>Unit</strong>, <strong>Route</strong> and <strong>How often</strong>.</li>
+<li>Choose <strong>Prescribe</strong>.</li>
+</ol>
+<p>It then shows under <strong>Your prescriptions</strong> and in the transcript. You can <strong>Stop</strong> an order, for example at a follow-up. It stays in the transcript, and a drug that was given still counts.</p>
+<p><strong>Nothing warns you.</strong> The room doesn’t say whether a drug, dose or route is right, or whether the patient is allergic. Check the allergies yourself, as you would for a real patient. The feedback tells you how your orders compare.</p>
+<h3 id="pad"><a class="header" href="#pad">Pad</a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/room-pad-phone.png" alt="The Pad tab, with notes and a working differential."><span class="img-wrapper"><img src="shots/room-pad-phone.png" alt="The Pad tab, with notes and a working differential."></span></label></p>
+<p>The pad is your own scratch space.</p>
+<ul>
+<li><strong>Notes</strong> (private, not graded): type whatever helps you. They hold up to 20,000 characters.</li>
+<li><strong>Working differential:</strong> add diagnoses one at a time with <strong>Add</strong>, and move them with <strong>Up</strong> and <strong>Down</strong> or take them away with <strong>Remove</strong>. The list holds 15.</li>
+</ul>
+<p>The pad saves itself (it says <strong>Saved</strong>). It is private to you: nobody else can read it, including your professors, and it is not graded. It is kept with the visit. When you go to the wrap-up, your notes are there to read, and your working differential starts the differential box. See <a href="#the-wrap-up">The wrap-up</a>. Once the visit ends, the pad is read-only.</p>
+<h3 id="vitals"><a class="header" href="#vitals">Vitals</a></h3>
+<p>The triage vitals from the door chart stay available. On a computer they show in the top bar. On a phone, tap the <strong>Vitals</strong> chip beside the patient.</p>
+<h2 id="the-clock-and-time-limits"><a class="header" href="#the-clock-and-time-limits">The clock and time limits</a></h2>
+<p>The clock in the top bar shows time left when the case has a limit, and time spent when it doesn’t. It turns to a warning style in the last two minutes. Over the limit it counts up with a plus sign.</p>
+<p><strong>On practice visits, the clock is a guide.</strong> Nothing happens when it runs out.</p>
+<p><strong>On assigned visits with a time limit, the limit holds.</strong> After the limit plus one minute:</p>
+<ul>
+<li>The patient stops answering and orders close.</li>
+<li>A “Time’s up” message appears, with a <strong>Go to the wrap-up</strong> button. You still have <strong>10 minutes</strong> to give your wrap-up.</li>
+<li>After that, the visit ends by itself and is scored without a wrap-up.</li>
+</ul>
+<p>The limit counts time in the room only. Time you spend saving to study between visits doesn’t count.</p>
+<p><strong>Leaving a visit open.</strong> If you do nothing for two hours in the room, the visit is closed for you. On an assignment, if you had said something, it is ended and scored, and it uses an attempt. Otherwise it is dropped and doesn’t count. A visit you saved to study and never came back to is closed after 14 days, the same way.</p>
+<h2 id="save-and-study-and-the-follow-up-visit"><a class="header" href="#save-and-study-and-the-follow-up-visit">Save and study, and the follow-up visit</a></h2>
+<p>Sometimes the next step is to wait for results, as in real life. Once you have ordered a lab or imaging study, a <strong>Save and study results</strong> button appears in the top bar (<strong>Save &amp; study</strong> on a phone).</p>
+<ol>
+<li>Choose it. You leave the room, and the clock stops.</li>
+<li>The <strong>Study report</strong> opens. It has a summary of your conversation, each result, any images, and the full conversation. It holds only what you have already seen. You can print it with <strong>Print report</strong>.</li>
+<li>When you are ready, choose <strong>Start follow-up visit</strong>. You are back in the room, and the results that were held for the follow-up are in.</li>
+<li>Or choose <strong>Wrap up</strong> to finish without a follow-up.</li>
+</ol>
+<p>Both visits are scored together as one. After a follow-up, you are also scored on explaining the results to the patient.</p>
+<p>Your professor can turn this off for an assignment. Then every result shows at once and there is no button. On the schedule and on <strong>My visits</strong>, a saved visit shows <strong>Study report</strong>.</p>
+<h2 id="end-the-visit"><a class="header" href="#end-the-visit">End the visit</a></h2>
+<p>When you are done, choose <strong>End visit</strong>. It asks you first.</p>
+<ul>
+<li>If the case has a wrap-up, choose <strong>End and go to the wrap-up</strong>. The patient stops answering. The visit is scored when you submit the wrap-up.</li>
+<li>If it has none, the visit is scored right away and you can’t go back to the room.</li>
+<li>Choose <strong>Keep going</strong> to stay.</li>
+</ul>
+<p>If you leave the page instead, the visit stays open. Come back to it from <strong>My visits</strong> (<strong>Return to room</strong>).</p>
+<p>A visit holds up to 200 of your turns, and each turn can be up to 2,000 characters. You will not reach these in a normal visit.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="the-wrap-up"><a class="header" href="#the-wrap-up">The wrap-up</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/wrap-up-phone.png" alt="The wrap-up on a phone: four boxes to fill in."><span class="img-wrapper"><img src="shots/wrap-up-phone.png" alt="The wrap-up on a phone: four boxes to fill in."></span></label></p>
+<p>After you end the visit, you give your wrap-up. Present the patient as you would to your attending. Then you submit it, and the visit is scored.</p>
+<p>You get here by choosing <strong>End visit</strong> in the room, or <strong>Wrap up</strong> on the study report.</p>
+<h2 id="the-four-boxes"><a class="header" href="#the-four-boxes">The four boxes</a></h2>
+<p>Fill in what you can. Each box is optional. If you leave one blank, your feedback shows it as “Left blank”.</p>
+<ol>
+<li><strong>One-line summary:</strong> who the patient is and why they came in, in a sentence.</li>
+<li><strong>Differential diagnosis (one per line, most likely first):</strong> type one diagnosis per line. The list holds up to 15.</li>
+<li><strong>What do the results mean?:</strong> what the exam and test results show.</li>
+<li><strong>Treatment plan:</strong> what you would do next.</li>
+</ol>
+<p>The gray examples in the boxes are about a made-up sore-throat patient. They show the style. They have nothing to do with the patient you just saw.</p>
+<h2 id="talk-instead-of-typing"><a class="header" href="#talk-instead-of-typing">Talk instead of typing</a></h2>
+<p>Each box has a <strong>Dictate</strong> button.</p>
+<ol>
+<li>Choose <strong>Dictate</strong> and talk, as you would present to your attending.</li>
+<li>Choose <strong>Stop dictating</strong> when you are done. It shows how many seconds you have recorded.</li>
+<li>The words are added to the box (it says <strong>Transcribing…</strong> while it works). Check and fix them before you submit.</li>
+</ol>
+<p>One box can be dictated at a time. The recording is turned into text and thrown away. It is not kept.</p>
+<h2 id="the-visit-beside-you"><a class="header" href="#the-visit-beside-you">The visit beside you</a></h2>
+<p>You write better from the record than from memory, so the visit is right there.</p>
+<ul>
+<li>On a computer, the transcript sits to the right of the form.</li>
+<li>On a phone, it is folded above the form. Choose <strong>See the transcript</strong> to open it and <strong>Hide the transcript</strong> to close it.</li>
+<li><strong>Everything</strong> shows the whole visit. <strong>Results only</strong> shows just the exams and tests you ordered, with their results.</li>
+</ul>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/wrap-up-computer.png" alt="The wrap-up on a computer, with the transcript beside the form."><span class="img-wrapper"><img src="shots/wrap-up-computer.png" alt="The wrap-up on a computer, with the transcript beside the form."></span></label></p>
+<p>If you wrote notes on your pad in the room, they are in a fold called <strong>Your notes from the room</strong>. If you built a working differential on the pad, it fills the differential box for you to edit. (It only does that if the box is empty.) Nothing else is filled in for you.</p>
+<h2 id="watch-the-clock-on-a-timed-assignment"><a class="header" href="#watch-the-clock-on-a-timed-assignment">Watch the clock on a timed assignment</a></h2>
+<p>On a timed assignment, a note at the top shows how long you have left to submit, for example “9:30 left to submit your wrap-up”. If it runs out, the visit ends by itself and is scored without your wrap-up. Practice visits have no deadline here. See <a href="#the-room">The room</a>.</p>
+<h2 id="submit"><a class="header" href="#submit">Submit</a></h2>
+<p>Choose <strong>Submit and see feedback</strong>. The button says <strong>Scoring your visit…</strong> while it works. This usually takes less than a minute. Then your feedback opens. See <a href="#your-feedback">Your feedback</a>.</p>
+<p>If the case has no wrap-up, ending the visit scores it at once and you skip this page.</p>
+<p>If the page can’t submit (for example, you lost your connection), it shows an error and keeps what you typed. Fix the problem and choose <strong>Submit and see feedback</strong> again.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="your-feedback"><a class="header" href="#your-feedback">Your feedback</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/feedback-phone.png" alt="The top of a feedback page on a phone: the score, the critical items and what to work on."><span class="img-wrapper"><img src="shots/feedback-phone.png" alt="The top of a feedback page on a phone: the score, the critical items and what to work on."></span></label></p>
+<p>Feedback opens as soon as scoring finishes. This usually takes less than a minute, and the page updates by itself. Practice visits show feedback at once. For an assigned visit, your professor decides whether feedback is shown at once or after they review the visit. If it is held, the page says “Your instructor reviews this visit before releasing feedback. You’ll see it here once it’s released.”</p>
+<p>If scoring fails, the page says your visit is saved and your instructor can score it from their results page.</p>
+<h2 id="how-to-read-it"><a class="header" href="#how-to-read-it">How to read it</a></h2>
+<p>Start at the top. It is built so that what to work on comes first.</p>
+<ol>
+<li><strong>Where to go next.</strong> A button takes you back to your schedule, or says <strong>Try again (1 attempt left)</strong> when another attempt on this assignment is open to you.</li>
+<li><strong>Your wrap-up.</strong> What you submitted, as you wrote it.</li>
+<li><strong>The score and the bars.</strong> An overall score out of 100, with a bar for each part that was scored. A part that couldn’t be scored is dropped, and the others are rescaled. It is never counted as a zero.</li>
+<li><strong>The summary band.</strong> <strong>Critical items found: 4 of 5</strong> is a row of blocks, one for each critical item the case wanted, across your history, tests and prescribing. Each block says <strong>Found</strong> or <strong>Missed</strong>, so color is not the only clue. Under it, the missed critical items are named. A line for each part says what you did out of what the case needed.</li>
+<li><strong>Your attempts.</strong> If you did the assignment more than once, a strip shows each attempt’s score, and each links to its own feedback.</li>
+<li><strong>What to work on</strong> and <strong>Teaching points for this case.</strong></li>
+<li><strong>The sections</strong>, below.</li>
+</ol>
+<h2 id="the-sections"><a class="header" href="#the-sections">The sections</a></h2>
+<p><strong>History.</strong> The checklist of things the patient actually told you. An item counts when the patient said it during your visit. On a long list, <strong>what you missed comes first</strong>, and the things you asked are behind a button (<strong>Show the 9 you asked</strong>). An item may say <strong>(patient volunteered)</strong> when the patient offered it without being asked.</p>
+<p><strong>Exam and orders, and Workup.</strong> The tests and exams the case needed, and whether you ordered them. Tests you ordered that weren’t needed cost nothing until you go over the test budget; then they appear under <strong>Over budget</strong> with their point cost. You also see the approximate cost of what you ordered, the cost of the needed workup, and your budget.</p>
+<p><strong>Prescribing.</strong> For each needed drug: whether you chose it, the dose (right, or outside the range) and the route. It also lists drugs that shouldn’t have been given, and allergies, with points taken off. This is where you learn how your prescriptions compare. The room never told you.</p>
+<p><strong>Communication.</strong> Each skill in the rubric is shown as <strong>Strong</strong>, <strong>Meets</strong> or <strong>Needs work</strong>, with a comment. The rubric is based on the Calgary-Cambridge guide to the medical interview. You see bands, not points.</p>
+<p><strong>Explaining the results.</strong> Only after a follow-up visit. Same bands.</p>
+<p><strong>Clinical reasoning.</strong> A comment on your summary and differential, and your differential side by side with the expected one. Each expected diagnosis is marked as on your list or not.</p>
+<p><strong>Treatment plan.</strong> A comment on your plan against the case’s key points.</p>
+<h2 id="cited-turns"><a class="header" href="#cited-turns">Cited turns</a></h2>
+<p>Every comment from the AI evaluator and every checklist item points at the turns of the conversation that support it, like <strong>turn 8</strong>. Tap one and the transcript jumps to that turn and highlights it. On a computer the transcript is beside the report. On a phone it is below the report.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/feedback-computer.png" alt="Feedback on a computer, with the transcript beside the report."><span class="img-wrapper"><img src="shots/feedback-computer.png" alt="Feedback on a computer, with the transcript beside the report."></span></label></p>
+<p>If a comment cites something that wasn’t said, tell us with the <strong>Feedback</strong> button. A turn the evaluator cites that doesn’t exist is thrown away automatically.</p>
+<h2 id="how-it-is-scored"><a class="header" href="#how-it-is-scored">How it is scored</a></h2>
+<p>There is a page for this in the app: choose <strong>How is this scored?</strong> at the top of your feedback. The short version:</p>
+<ul>
+<li><strong>Counted by rules.</strong> History, workup and prescribing are counted, not judged. The same visit always gets the same number. History counts what the patient revealed. Workup counts the needed tests you ordered and your test budget. Prescribing counts the drug, its dose and its route, and takes points off for wrong drugs and allergies.</li>
+<li><strong>Judged by an AI evaluator.</strong> Communication, clinical reasoning, the treatment plan and explaining results. The evaluator must cite your transcript. An AI can be wrong, which is why you can challenge a score.</li>
+<li><strong>Reviewed by faculty.</strong> Faculty can read any visit and change any item. The overall score is worked out again, and the change is kept on the record. Nothing is changed without a trace.</li>
+</ul>
+<p>The sample cases are drafts awaiting School of Medicine review, and the evaluator is an AI. Use the feedback to learn, not as the last word on your skills.</p>
+<h2 id="challenge-a-score"><a class="header" href="#challenge-a-score">Challenge a score</a></h2>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/feedback-challenge-phone.png" alt="The form for challenging a score."><span class="img-wrapper"><img src="shots/feedback-challenge-phone.png" alt="The form for challenging a score."></span></label></p>
+<p>If you think something was scored wrong, you can ask your professor to look at it again.</p>
+<ol>
+<li>At the end of the report, choose <strong>Challenge a score</strong>.</li>
+<li>Under <strong>Which item?</strong>, pick the item.</li>
+<li>Under <strong>Why should it change?</strong>, say why. Your professor reads this. (Up to 1,000 characters.)</li>
+<li>Choose <strong>Send challenge</strong>.</li>
+</ol>
+<p>What you can challenge: a history item you missed, a needed test or drug you didn’t get credit for, or a communication or results-explaining skill that wasn’t <strong>Strong</strong>. You can’t challenge clinical reasoning, the treatment plan or the budget. You get <strong>one challenge per item</strong>, and an item your professor has already changed isn’t in the list.</p>
+<p>How long you have: <strong>14 days</strong> from when your feedback was released. The page tells you the date. You can’t challenge a score after your professor <strong>finalizes your grade</strong> on the assignment. Then talk to them directly.</p>
+<p>Your challenge shows on its item as <strong>Challenge sent</strong>. When your professor answers, it changes to <strong>Accepted</strong> (with a new score or the item marked done) or <strong>Declined</strong>, with their note. The overall score is worked out again if they accept.</p>
+<h2 id="reflect"><a class="header" href="#reflect">Reflect</a></h2>
+<p>Below the report, a short box asks <strong>What will you do differently next time?</strong> It is optional. You can type or <strong>Dictate</strong>. You can write up to 2,000 characters and <strong>Save</strong> (later <strong>Save changes</strong>).</p>
+<p>Your professor can read it. The next time you open the same assignment’s door chart (or the same practice patient’s), it is shown back to you as <strong>Last time you wrote:</strong>.</p>
+<h2 id="try-again"><a class="header" href="#try-again">Try again</a></h2>
+<p>On an assigned visit with attempts left and before the due date, the button at the top says <strong>Try again</strong>. Your best attempt is the one that counts. Practice patients can always be seen again from your schedule.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="my-visits"><a class="header" href="#my-visits">My visits</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/my-visits-phone.png" alt="My visits: every patient you have seen, with its type, date and score."><span class="img-wrapper"><img src="shots/my-visits-phone.png" alt="My visits: every patient you have seen, with its type, date and score."></span></label></p>
+<p><strong>My visits</strong> (at the top of the page) lists every visit you have started, newest first. On a phone each visit is a card.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Column</th><th>What it shows</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Patient</strong></td><td>The case’s title.</td></tr>
+<tr><td><strong>Type</strong></td><td><strong>Practice</strong>, or <strong>Assigned</strong> with the assignment and class. A <strong>Late</strong> tag means the visit was past the due date.</td></tr>
+<tr><td><strong>Date</strong></td><td>When you started.</td></tr>
+<tr><td><strong>Score</strong></td><td>The overall score out of 100 once your feedback is released. <strong>Awaiting review</strong> means it’s scored but your professor hasn’t released it yet. A dash means the visit isn’t finished.</td></tr>
+<tr><td><em>(link)</em></td><td><strong>Feedback</strong> for a finished visit, <strong>Return to room</strong> for one still open, <strong>Study report</strong> for one you saved to study.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="scores-and-grades"><a class="header" href="#scores-and-grades">Scores and grades</a></h2>
+<p>Your <strong>score</strong> is the overall number on your feedback. It is out of 100.</p>
+<p>Your <strong>grade</strong> on an assignment is worked out from your scores:</p>
+<ul>
+<li><strong>Your best scored attempt counts.</strong></li>
+<li>Depending on how your professor set the assignment, the grade is either your score (final once your feedback is released and you can’t improve it, because the due date has passed or you have used your attempts), or a grade your professor finalizes themselves.</li>
+<li>Until then, your grade is “best so far”. It isn’t final.</li>
+<li>If your professor finalizes a grade, it stands, and it can’t be challenged.</li>
+</ul>
+<p>Your professor sends final grades to Canvas (or a file). The app doesn’t show your grade for an assignment. <strong>My visits</strong> shows scores, and your schedule shows your best score so far. Ask your professor if you are unsure what a grade is.</p>
+<h2 id="visits-you-can-come-back-to"><a class="header" href="#visits-you-can-come-back-to">Visits you can come back to</a></h2>
+<ul>
+<li><strong>Return to room:</strong> a visit still open (you left the page). Open it and carry on. If it stays open for two hours with nothing said, it is closed for you (see <a href="#the-room">The room</a>).</li>
+<li><strong>Study report:</strong> a visit you saved to study. Open it to read your results and <strong>Start follow-up visit</strong>.</li>
+<li>A visit your professor moves to the trash disappears from this list. On an assignment it no longer counts as an attempt.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="phones-and-computers"><a class="header" href="#phones-and-computers">Phones and computers</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/room-computer.png" alt="The exam room on a computer: the patient on the left, the tabs on the right."><span class="img-wrapper"><img src="shots/room-computer.png" alt="The exam room on a computer: the patient on the left, the tabs on the right."></span></label></p>
+<p>Everything in the app works on both. Most of you will use a phone. This chapter lists what is different.</p>
+<h2 id="on-a-phone"><a class="header" href="#on-a-phone">On a phone</a></h2>
+<ul>
+<li><strong>Add it to your home screen.</strong> It opens full screen like an app. In the room, an installed app has a <strong>Back to schedule</strong> button where a browser would have its back button. Leaving keeps your visit open. See <a href="#getting-started">Getting started</a>.</li>
+<li><strong>The room hides the site’s header</strong> so the patient and tabs have the whole screen. That means the <strong>Menu</strong> (with <strong>Feedback</strong>) isn’t in the room. To send feedback, use it from another page.</li>
+<li><strong>The patient is a strip.</strong> Tap it to open the patient full screen. In full screen, press and hold anywhere to talk.</li>
+<li><strong>Tabs have short names:</strong> Transcript, Orders (or Exam), Rx and Pad.</li>
+<li><strong>Vitals</strong> are a chip beside the patient.</li>
+<li><strong>Save &amp; study</strong> is the short name of <strong>Save and study results</strong>.</li>
+<li><strong>The wrap-up’s transcript</strong> is folded: <strong>See the transcript</strong>.</li>
+<li><strong>Turn the sound up, and use headphones</strong> if you’re in a shared space. Sound only starts after you tap the screen once. That is how phones work, so tap the screen when you get to the room if you can’t hear the patient.</li>
+<li><strong>Tables become cards.</strong> For example, <strong>My visits</strong>.</li>
+</ul>
+<h2 id="on-a-computer"><a class="header" href="#on-a-computer">On a computer</a></h2>
+<ul>
+<li><strong>Space bar to talk.</strong> Hold it, and let go to send. It doesn’t work when you are typing in a box.</li>
+<li><strong>Transcript beside the report</strong> in feedback, and <strong>beside the form</strong> in the wrap-up.</li>
+<li><strong>Vitals</strong> show in the top bar of the room.</li>
+<li>The room’s tabs sit beside the patient.</li>
+</ul>
+<h2 id="tips"><a class="header" href="#tips">Tips</a></h2>
+<ul>
+<li><strong>Use a quiet room and a headset</strong> if you can. Hands-free mode needs a headset.</li>
+<li><strong>Talk like you would to a real patient.</strong> Introduce yourself. Short, clear questions work best. The patient answers what you ask.</li>
+<li><strong>If you can’t talk, type.</strong> A typed visit works fully. The patient and the scorer are only told how you <em>sounded</em> (your pace, pauses and interruptions) for spoken turns.</li>
+<li><strong>Keep the page open</strong> during a visit. If you close it, the visit stays open and you can <strong>Return to room</strong> from <strong>My visits</strong>.</li>
+<li><strong>A browser that works:</strong> use a current version of Chrome, Edge, Firefox or Safari.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="when-something-goes-wrong"><a class="header" href="#when-something-goes-wrong">When something goes wrong</a></h1>
+<p>Most problems are the microphone, the sound, or the network. Try these first. If none fits, send us the details (last section).</p>
+<p><strong>First, you can always type.</strong> Under the talk button is a box, <strong>Or type a question…</strong>. A visit done by typing is a full visit.</p>
+<h2 id="the-microphone-is-blocked-or-wont-start"><a class="header" href="#the-microphone-is-blocked-or-wont-start">The microphone is blocked or won’t start</a></h2>
+<p>The app says one of these:</p>
+<ul>
+<li><strong>“Microphone access was blocked.”</strong> You (or your browser) said no. Allow it again, then <strong>reload the page</strong>:
+<ul>
+<li><strong>iPhone, Safari:</strong> tap <strong>aA</strong> in the address bar, then <strong>Website Settings</strong>, and allow the <strong>Microphone</strong>. If you opened the app from your home screen, go to Settings, then Safari, then Microphone.</li>
+<li><strong>Android, Chrome:</strong> tap the icon left of the address, then <strong>Permissions</strong>, and allow the <strong>Microphone</strong>.</li>
+<li><strong>Computer:</strong> use the lock or site-settings icon in the address bar to allow the microphone.</li>
+</ul>
+</li>
+<li><strong>“Microphone access needs a secure (https) connection.”</strong> Open the app at its <code>https://</code> address.</li>
+<li><strong>“No microphone was found.”</strong> Plug in a microphone or headset and try again.</li>
+<li><strong>“This browser can’t record audio.”</strong> Use a current version of Chrome, Edge, Firefox or Safari.</li>
+<li><strong>“The microphone couldn’t start.”</strong> Another app may be using it. Close the other app (a video call, for example) and choose <strong>Try again</strong>.</li>
+</ul>
+<p>On the door chart, <strong>Test microphone</strong> is the quickest way to check. Say something. When the bar moves, you’re set.</p>
+<h2 id="the-patient-doesnt-hear-me-or-gets-it-wrong"><a class="header" href="#the-patient-doesnt-hear-me-or-gets-it-wrong">The patient doesn’t hear me, or gets it wrong</a></h2>
+<ul>
+<li>If you see <strong>“Didn’t catch that — try again a little closer to the mic,”</strong> say it again, closer and a little slower.</li>
+<li>Check that the right microphone is picked. If your device has more than one, a <strong>Microphone</strong> menu lets you change it.</li>
+<li>In <strong>hands-free</strong> mode, use a headset. Or turn hands-free off and use the talk button.</li>
+<li>Hold the button for the whole question, and let go only when you are done. Letting go early cuts off your question.</li>
+</ul>
+<h2 id="i-cant-hear-the-patient"><a class="header" href="#i-cant-hear-the-patient">I can’t hear the patient</a></h2>
+<ul>
+<li>Turn up your device’s volume, and check it isn’t muted.</li>
+<li><strong>Tap the screen once</strong> after you enter the room. iPhones start sound only after a tap.</li>
+<li>The patient’s words are always in the <strong>Transcript</strong>. If you see “The patient’s voice is unavailable; their reply is in the transcript,” the voice failed for that reply and the conversation can go on in text.</li>
+</ul>
+<h2 id="the-video-face-doesnt-show"><a class="header" href="#the-video-face-doesnt-show">The video face doesn’t show</a></h2>
+<p>If the video face can’t start on your device or network, the app shows an animated or still picture of the patient and a short note says so. Your visit goes on. On a phone, the picture or face is the strip at the top. If it never shows and you expected video, tell us (see below).</p>
+<h2 id="its-slow"><a class="header" href="#its-slow">It’s slow</a></h2>
+<p>Replies should take a few seconds. Slow replies can be your connection, or many students using the app at once. The status line tells you what the app is doing (<strong>Maria is thinking…</strong>). If it stays stuck for a long time, wait a moment. If it still doesn’t move, reload the page. Your visit and everything you’ve said so far are kept. The voice connection can also drop: the status line then says “The voice connection was lost and couldn’t reconnect. Reload the page to try again.”</p>
+<p>Scoring after you submit the wrap-up usually takes less than a minute, and the feedback page updates by itself.</p>
+<h2 id="i-lost-my-place"><a class="header" href="#i-lost-my-place">I lost my place</a></h2>
+<ul>
+<li>A visit you left is still open. Go to <strong>My visits</strong> and choose <strong>Return to room</strong>.</li>
+<li>If you saved a visit to study, choose <strong>Study report</strong>.</li>
+<li>A visit left open in the room for two hours with nothing said is closed for you. On an assignment, one where you had already said something is ended and scored.</li>
+</ul>
+<h2 id="a-note-says-the-page-is-from-before-the-latest-update"><a class="header" href="#a-note-says-the-page-is-from-before-the-latest-update">A note says the page is from before the latest update</a></h2>
+<p>When the app is updated while your page is open, the video patient may not load, and a note says so. The note has a <strong>Reload page</strong> button. Choose it.</p>
+<h2 id="tell-us"><a class="header" href="#tell-us">Tell us</a></h2>
+<p>Use the <strong>Feedback</strong> button at the top of the page (on a phone, open <strong>Menu</strong> first). Say what happened. We add the page you were on, and the visit if you were in one, so we can look. You can leave a <strong>Wishlist</strong> note there too, for things you’d like it to do.</p>
+<p>The Feedback button isn’t in the room on a phone. Send your note after you leave the room, or from your computer.</p>
+<p>If something about your account, your grade or your class is wrong, talk to your professor.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="privacy-what-is-kept"><a class="header" href="#privacy-what-is-kept">Privacy: what is kept</a></h1>
+<p>This is a short version for students. It matches the project’s privacy notes, and those notes are the full account. This is a pilot, so if you have questions, ask your professor.</p>
+<h2 id="what-is-kept"><a class="header" href="#what-is-kept">What is kept</a></h2>
+<ul>
+<li><strong>The transcript of your visits:</strong> what you typed or said (as text), what the patient said, the exams and tests you ordered, and your prescriptions.</li>
+<li><strong>Your wrap-up</strong>, scores and feedback, and any changes faculty make to a score, with who made them and why.</li>
+<li><strong>Your pad:</strong> your notes and working differential from the room.</li>
+<li><strong>Your reflection</strong> and any <strong>score challenge</strong> you send (the item, your reason, and your professor’s answer).</li>
+<li><strong>How you spoke:</strong> your pace, pauses and whether you interrupted. This is hidden from you. The patient’s reactions and the communication scoring can use it. It is only recorded for spoken turns.</li>
+<li><strong>Your account:</strong> your name, email, role and your class.</li>
+<li><strong>Feedback you send</strong> with the Feedback and Wishlist buttons.</li>
+</ul>
+<h2 id="what-is-not-kept"><a class="header" href="#what-is-not-kept">What is not kept</a></h2>
+<ul>
+<li><strong>Your voice.</strong> In the pilot, no audio is kept. Your speech goes to the university’s own speech service, is turned into text, and is thrown away. The same holds for dictation in the wrap-up and the reflection.</li>
+<li><strong>The patient’s voice and video.</strong> They are made as you go and not stored.</li>
+</ul>
+<h2 id="who-sees-what"><a class="header" href="#who-sees-what">Who sees what</a></h2>
+<ul>
+<li><strong>You</strong> see your own visits, feedback and pad.</li>
+<li><strong>Your professor and TAs</strong> can read the visits of the classes they teach. That includes the transcript, your scores, your wrap-up, your reflection and your challenges. They can’t read your pad.</li>
+<li><strong>Administrators</strong> can see all visits. They also can’t read your pad.</li>
+<li><strong>Other students</strong> see nothing of yours.</li>
+</ul>
+<p>Transcripts and scores that name a student are education records, so FERPA applies.</p>
+<h2 id="the-ai"><a class="header" href="#the-ai">The AI</a></h2>
+<p>The patient and the scorer are AI models. The text of your conversation is sent to the model provider the school has chosen, under the university’s license, so that the patient can answer and the visit can be scored. Your voice never leaves the university’s own speech machines. The pilot does not use real patients in any case.</p>
+<h2 id="what-the-app-keeps-in-your-browser"><a class="header" href="#what-the-app-keeps-in-your-browser">What the app keeps in your browser</a></h2>
+<p>The app saves a few small things in your browser, about the device and not about you: whether you tapped <strong>Not now</strong> on the home-screen note, whether you have opened the patient full screen once (so the caption stops), and an offline page. None of it holds your visits.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>

@@ -1,0 +1,178 @@
+/*
+ * The Virtual Patient guides' look for mdBook: the app's own tokens
+ * (frontend/src/styles.css: BYU navy, chart-paper ground, sage surfaces,
+ * amber only for attention, Source Serif 4 headings over Public Sans) mapped
+ * onto mdBook's variables. Colours are copied from the app, not invented, so
+ * when the app's palette changes, change them here too. Both books load it
+ * with `additional-css = ["../theme/guide.css"]` (book.toml), after mdBook's
+ * own stylesheet, so each rule below wins by coming later.
+ *
+ * mdBook puts one class on <html>: light and rust are its light themes;
+ * coal, navy and ayu its dark ones. The book's `default-theme` is light and
+ * `preferred-dark-theme` navy, so a phone set to dark mode gets the dark
+ * palette; the theme button still offers all five, and each gets the app's
+ * colours of its kind.
+ */
+@import url("https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap");
+
+:root {
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --content-max-width: 46rem;
+  --g-navy: #002e5d;
+  --g-navy-600: #1d4b7a;
+  --g-navy-050: #e6edf4;
+  --g-ink: #1b2430;
+  --g-ink-soft: #4a5666;
+  --g-paper: #f6f8f7;
+  --g-surface: #ffffff;
+  --g-sage: #dce7e1;
+  --g-sage-ink: #2f5a48;
+  --g-rule: #d5dcd8;
+  --g-amber-050: #fbf1e2;
+  --g-amber-ink: #8f5a14;
+  --g-radius: 14px;
+}
+
+/* Light: the app's light tokens. */
+html.light, html.rust, html:not(.js) {
+  --bg: var(--g-paper);
+  --fg: var(--g-ink);
+  --sidebar-bg: var(--g-surface);
+  --sidebar-fg: var(--g-ink);
+  --sidebar-non-existant: var(--g-ink-soft);
+  --sidebar-active: var(--g-navy);
+  --sidebar-spacer: var(--g-rule);
+  --scrollbar: var(--g-ink-soft);
+  --icons: var(--g-ink-soft);
+  --icons-hover: var(--g-navy);
+  --links: var(--g-navy-600);
+  --inline-code-color: var(--g-sage-ink);
+  --theme-popup-bg: var(--g-surface);
+  --theme-popup-border: var(--g-rule);
+  --theme-hover: var(--g-navy-050);
+  --quote-bg: var(--g-sage);
+  --quote-border: var(--g-sage-ink);
+  --table-border-color: var(--g-rule);
+  --table-header-bg: var(--g-navy-050);
+  --table-alternate-bg: var(--g-surface);
+  --searchbar-border-color: var(--g-rule);
+  --searchbar-bg: var(--g-surface);
+  --searchbar-fg: var(--g-ink);
+  --searchbar-shadow-color: rgba(0, 46, 93, 0.2);
+  --searchresults-header-fg: var(--g-ink-soft);
+  --searchresults-border-color: var(--g-rule);
+  --searchresult-li-bg: var(--g-navy-050);
+  --search-mark-bg: #fbf1e2;
+  --g-card-bg: var(--g-surface);
+  --g-rule-now: var(--g-rule);
+  --g-note-bg: var(--g-sage);
+  --g-note-ink: var(--g-ink);
+  --g-warn-bg: var(--g-amber-050);
+  --g-warn-ink: var(--g-amber-ink);
+  --g-heading: var(--g-navy);
+}
+
+/* Dark: the app's dark tokens. */
+html.coal, html.navy, html.ayu {
+  --bg: #12171d;
+  --fg: #e6ebf0;
+  --sidebar-bg: #1a2028;
+  --sidebar-fg: #e6ebf0;
+  --sidebar-non-existant: #a8b3bf;
+  --sidebar-active: #8fb4dd;
+  --sidebar-spacer: #2e3742;
+  --scrollbar: #a8b3bf;
+  --icons: #a8b3bf;
+  --icons-hover: #8fb4dd;
+  --links: #a9c6e6;
+  --inline-code-color: #a9cdb9;
+  --theme-popup-bg: #1a2028;
+  --theme-popup-border: #2e3742;
+  --theme-hover: #1b2a3b;
+  --quote-bg: #22312a;
+  --quote-border: #a9cdb9;
+  --table-border-color: #2e3742;
+  --table-header-bg: #1b2a3b;
+  --table-alternate-bg: #1a2028;
+  --searchbar-border-color: #2e3742;
+  --searchbar-bg: #1a2028;
+  --searchbar-fg: #e6ebf0;
+  --searchbar-shadow-color: rgba(143, 180, 221, 0.3);
+  --searchresults-header-fg: #a8b3bf;
+  --searchresults-border-color: #2e3742;
+  --searchresult-li-bg: #1b2a3b;
+  --search-mark-bg: #33281a;
+  --g-card-bg: #1a2028;
+  --g-rule-now: #2e3742;
+  --g-note-bg: #22312a;
+  --g-note-ink: #e6ebf0;
+  --g-warn-bg: #33281a;
+  --g-warn-ink: #ebb46e;
+  --g-heading: #8fb4dd;
+}
+
+html { font-family: var(--sans); }
+body { font-family: var(--sans); background: var(--bg); color: var(--fg); }
+.content main { font-size: 1.0625rem; line-height: 1.65; }
+.content p, .content li { overflow-wrap: break-word; }
+
+/* The app's headings: serif, navy on light, light blue on dark. */
+h1, h2, h3, h4, .menu-title { font-family: var(--serif); font-weight: 600; line-height: 1.2; color: var(--g-heading); }
+h1 { font-size: 2.1rem; margin-top: 0.5em; }
+h2 { font-size: 1.5rem; margin-top: 1.8em; padding-bottom: 0.25em; border-bottom: 1px solid var(--g-rule-now); }
+h3 { font-size: 1.2rem; }
+.content h1 a.header, .content h2 a.header, .content h3 a.header, .content h4 a.header { color: inherit; }
+
+/* The top bar is navy in the app; keep the chapter's bar quiet and paper-coloured. */
+#menu-bar { background: var(--bg); border-bottom: 1px solid var(--g-rule-now); }
+.menu-title { color: var(--g-heading); font-size: 1.25rem; }
+.sidebar { font-size: 0.95rem; }
+.chapter li.chapter-item { margin-block-start: 0.5em; }
+.chapter li a.active { font-weight: 600; }
+
+a { color: var(--links); text-underline-offset: 0.15em; }
+:focus-visible { outline: 3px solid var(--links); outline-offset: 2px; }
+
+/* Screenshots: a phone's is narrow and a computer's wide, both framed like the app's panels. */
+.content img { max-width: 100%; height: auto; }
+.content img[src*="shots/"] {
+  display: block; margin: 1rem 0; border: 1px solid var(--g-rule-now); border-radius: var(--g-radius);
+  background: var(--g-card-bg); box-shadow: 0 6px 24px rgba(0, 46, 93, 0.12);
+}
+.content img[src*="-phone.png"] { max-width: min(100%, 19rem); }
+.content img[src*="-computer.png"] { width: 100%; }
+.content figure { margin: 1.25rem 0; }
+.content figcaption, .content em.caption { color: var(--sidebar-non-existant); font-size: 0.9rem; }
+
+/* Callouts: a sage note, and an amber one for what needs attention (blockquote starting "Warning" or "Heads up"). */
+.content blockquote {
+  margin: 1.25rem 0; padding: 0.75rem 1.1rem; border: 1px solid var(--g-rule-now); border-left: 4px solid var(--quote-border);
+  border-radius: 0 var(--g-radius) var(--g-radius) 0; background: var(--g-note-bg); color: var(--g-note-ink);
+}
+.content blockquote p { margin: 0.4em 0; }
+.content blockquote.warning, .content blockquote.heads-up { background: var(--g-warn-bg); border-left-color: var(--g-warn-ink); }
+.content blockquote.warning, .content blockquote.heads-up { color: var(--fg); }
+
+/* Tables scroll inside themselves; the page never scrolls sideways. */
+.content table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
+.content table td, .content table th { padding: 0.5rem 0.75rem; border: 1px solid var(--table-border-color); }
+.content table thead th { font-family: var(--sans); background: var(--table-header-bg); }
+.content pre { max-width: 100%; overflow-x: auto; border-radius: 8px; }
+:not(pre) > code { color: var(--inline-code-color); }
+
+/* kbd and UI names the chapters point at. */
+.content kbd { border: 1px solid var(--g-rule-now); border-bottom-width: 2px; border-radius: 4px; padding: 0.05em 0.4em; font-size: 0.85em; background: var(--g-card-bg); }
+
+/* A phone: more room for the text, bigger taps. */
+@media (max-width: 600px) {
+  .content main { font-size: 1.03rem; }
+  h1 { font-size: 1.75rem; }
+  .sidebar .chapter li a { display: block; padding: 0.3rem 0; }
+  .nav-chapters { min-width: 44px; }
+}
+
+@media print {
+  body { background: #fff; color: #000; }
+  .content img[src*="shots/"] { box-shadow: none; break-inside: avoid; }
+}

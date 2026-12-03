@@ -1,104 +1,147 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Virtual Patient Clinic</title>
-<meta name="description" content="Virtual Patient Clinic: a voice-based standardized-patient simulator for the BYU School of Medicine. An introduction, with guides for faculty and for the development team.">
-<style>
-  :root {
-    --navy: #002e5d; --ink: #1c2430; --muted: #5a6573; --ground: #f5f7f6; --card: #ffffff;
-    --sage: #dfe8e3; --line: #d9dee3;
-  }
-  * { box-sizing: border-box; }
-  body { margin: 0; background: var(--ground); color: var(--ink);
-         font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
-  header { background: var(--navy); color: #fff; padding: 3rem 1rem 2.6rem; }
-  header .wrap, main { max-width: 980px; margin: 0 auto; }
-  header .wrap { padding: 0 1rem; }
-  h1, h2, h3 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-weight: 600; line-height: 1.2; }
-  h1 { margin: 0 0 .6rem; font-size: 2.4rem; }
-  header p { margin: .3rem 0; color: #dbe4ee; max-width: 44rem; font-size: 1.1rem; }
-  main { padding: 2rem 1rem 3rem; }
-  h2 { font-size: 1.5rem; margin: 2.4rem 0 .8rem; }
-  a { color: var(--navy); }
-  .intro { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); gap: 2rem; align-items: center; }
-  .intro p { margin: 0 0 .8rem; }
-  .intro figure { margin: 0; }
-  .intro video { display: block; width: 100%; height: auto; background: #10161c; border: 1px solid var(--line); border-radius: 10px;
-               box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
-  .intro figcaption { color: var(--muted); font-size: .88rem; margin-top: .4rem; }
-  .button { display: inline-block; margin-top: 1rem; padding: .65rem 1.2rem; border-radius: 8px; background: var(--navy);
-            color: #fff; font-weight: 600; text-decoration: none; box-shadow: 0 1px 3px rgba(0, 0, 0, .15); }
-  .button:hover, .button:focus-visible { background: #0b4a8a; }
-  .button:focus-visible { outline: 3px solid #8fb3d9; outline-offset: 2px; }
-  .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.2rem; }
-  .card { display: block; background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.2rem 1.3rem;
-          text-decoration: none; color: inherit; box-shadow: 0 1px 3px rgba(0, 0, 0, .05); }
-  .card:hover, .card:focus-visible { border-color: var(--navy); box-shadow: inset 0 0 0 1px var(--navy); }
-  .card h3 { margin: 0 0 .4rem; font-size: 1.25rem; color: var(--navy); }
-  .card p { margin: 0; color: var(--ink); }
-  .card .for { display: inline-block; font-size: .8rem; font-weight: 600; letter-spacing: .02em; color: var(--muted);
-               text-transform: uppercase; margin-bottom: .35rem; }
-  ul.points { padding-left: 1.2rem; }
-  ul.points li { margin: .35rem 0; }
-  .status { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1rem 1.3rem; }
-  .status p { margin: .3rem 0; }
-  footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1rem; }
-  @media (max-width: 760px) {
-    body { font-size: 16px; }
-    h1 { font-size: 1.9rem; }
-    .intro, .cards { grid-template-columns: 1fr; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Virtual Patient: talk to the patient, out loud</title>
+  <meta name="description" content="A voice-based standardized-patient simulator for the BYU School of Medicine. Students interview an AI patient, examine, order tests, prescribe and get feedback that cites the conversation. A pilot.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap">
+  <link rel="stylesheet" href="site.css">
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <h1>Virtual Patient Clinic</h1>
-    <p>An interactive patient simulator for medical students. Students interview a realistic AI patient, by voice, then they can order examinations and tests, and present their thinking and receive feedback based on what they said and did.</p>
-  </div>
-</header>
-<main>
+  <a class="skip" href="#main">Skip to the content</a>
 
-<div class="intro">
-  <div>
-    <p>Practicing with standardized patients is one of the best ways to learn a clinical interview, and one of the hardest to schedule. Virtual Patient gives students a patient they can see any time: they talk to her, she answers in her own voice with her face moving as she speaks, and she reveals what she knows only when asked well, sometimes only after the student builds rapport.</p>
-    <p>After the encounter, students give a summary, differential and plan, and the app scores the history, communication and reasoning, with every point linked to the moment in the transcript where it happened. Faculty write the cases, assign them, and review, adjust and release the scores.</p>
-    <a class="button" href="faculty-guide.html">Faculty guide &rarr;</a>
-  </div>
-  <div>
-  <figure>
-    <video controls preload="none" playsinline poster="images/demo-poster.jpg"
-           aria-label="A four-minute visit with Linda Hale: the student interviews her by voice, examines her, orders labs, gives a diagnosis, and gets scored feedback.">
-      <source src="video/demo.mp4" type="video/mp4">
-      <track kind="captions" src="video/demo.en.vtt" srclang="en" label="English">
-      <a href="video/demo.mp4">Watch the visit with Linda Hale (MP4, 4 minutes).</a>
-    </video>
-    <figcaption>A visit with Linda Hale, from the first question to the feedback (4 minutes). Patients and faces are synthetic.</figcaption>
-  </figure>
-  </div>
-</div>
+  <header class="bar">
+    <a class="brand" href="./">Virtual Patient</a>
+    <nav aria-label="Guides">
+      <a href="student/">Student guide</a>
+      <a href="faculty/">Faculty guide</a>
+    </nav>
+  </header>
 
-<h2>What's in it</h2>
-<ul class="points">
-  <li><strong>Voice interviews</strong> with patients who sigh, worry and react to how the student talks: rushed questions and interruptions make them guarded.</li>
-  <li><strong>Patients you can see:</strong> photoreal synthetic faces lip-synced on BYU's own GPUs, or animated 3D patients.</li>
-  <li><strong>Exam and orders</strong> from one fixed menu, with the case's findings, lab values and images.</li>
-  <li><strong>Evidence-linked feedback</strong> on history, communication (Calgary-Cambridge) and clinical reasoning, which faculty can review and override.</li>
-  <li><strong>Case authoring</strong> with AI drafting, and dials for each patient's talkativeness, openness, assertiveness, emotion and patience.</li>
-</ul>
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div class="hero-text">
+          <p class="pilot-pill">A pilot at the BYU School of Medicine</p>
+          <h1 id="hero-title">Talk to the patient, out loud.</h1>
+          <p class="lede">Medical students interview an AI patient by voice, examine them, order tests and prescribe, then get feedback that points to the exact words they said.</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="student/">Read the student guide</a>
+            <a class="btn btn-ghost" href="faculty/">Read the faculty guide</a>
+          </div>
+        </div>
+        <figure class="video">
+          <video controls preload="metadata" poster="assets/demo-poster.jpg" playsinline aria-describedby="video-note">
+            <source src="assets/demo.mp4" type="video/mp4">
+            <track kind="captions" src="assets/demo.en.vtt" srclang="en" label="English" default>
+            A student interviews a patient by voice, then gets feedback. Captions are included.
+          </video>
+          <figcaption id="video-note">A four-minute visit with a practice patient. Captions are on; the sound starts only when you press play.</figcaption>
+        </figure>
+      </div>
+    </section>
 
-<h2>Where it stands</h2>
-<div class="status">
-  <p><strong>Version 0.2.0</strong> (October 2026), a pilot on BYU's servers, reachable on the BYU VPN or campus network.</p>
-  <p>Next: getting ready for a first student cohort (network access, clinical review of the cases, phone support), then instructor live observation, presentations to an attending, and test mode. The sample cases and faces are drafts awaiting School of Medicine review.</p>
-</div>
+    <section class="band" aria-labelledby="student-title">
+      <div class="wrap">
+        <h2 id="student-title">A visit, start to finish</h2>
+        <p class="section-lede">The same steps a student takes with a real patient, on a phone or a computer.</p>
+        <ol class="steps">
+          <li><h3>Talk</h3><p>Speak to the patient in your own words and hear them answer, with a face that reacts. Typing works too.</p></li>
+          <li><h3>Examine and order</h3><p>Pick exam maneuvers and tests from one menu, the same for every patient, so the menu never hints at the diagnosis.</p></li>
+          <li><h3>Prescribe</h3><p>Write the orders you would write: the drug, the dose, the route.</p></li>
+          <li><h3>Wrap up</h3><p>Present the patient as you would to your attending: a summary, a differential and a plan.</p></li>
+          <li><h3>Learn from feedback</h3><p>See what you asked, what you missed and how you came across, each point tied to the turn of the conversation it came from.</p></li>
+        </ol>
+      </div>
+    </section>
 
-<footer>
-  Virtual Patient is a BYU Computer Science project with the BYU School of Medicine, led by Quinn Snell. No real patient data is used anywhere: every case and face is invented.
-</footer>
-</main>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "305531ccfce04a32ac9e41992a17c5e2"}'></script><!-- End Cloudflare Web Analytics -->
+    <section class="wrap" aria-labelledby="apart-title">
+      <h2 id="apart-title">What sets it apart</h2>
+      <p class="section-lede">Built for how a School of Medicine teaches and grades, not as a generic chatbot with a medical costume.</p>
+      <ul class="cards">
+        <li><span class="chip">Rapport</span><h3>Facts the patient shares only after rapport</h3><p>Some facts come freely, some only when asked, and some only when the student has earned the patient's trust. Interviewing well changes what you learn.</p></li>
+        <li><span class="chip">Checklist</span><h3>A checklist from what was really said</h3><p>History items are credited from what the patient actually revealed, checked by a second model that catches slips. Nobody gets credit for a question the patient never answered.</p></li>
+        <li><span class="chip">Budget</span><h3>A test budget at Medicare prices</h3><p>Needed tests earn credit. Anything extra is allowed, and costs points only when the total goes over the case's budget.</p></li>
+        <li><span class="chip">Prescribing</span><h3>Prescribing checked for dose, route and allergies</h3><p>Credit for each needed drug, its dose and its route; points off for wrong drugs and for allergies. Nothing warns you at order time, as in practice.</p></li>
+        <li><span class="chip">Evidence</span><h3>Feedback that cites the conversation</h3><p>Every judgment about communication and reasoning points to numbered turns in the transcript. Where nothing can be scored, the section is left out. Nothing is guessed.</p></li>
+        <li><span class="chip">Faculty</span><h3>Faculty sign-off and review</h3><p>Each version of a case is signed off by faculty before students can practice it. Faculty can review any visit, override a score with a reason and answer a student's challenge.</p></li>
+        <li><span class="chip">Ours</span><h3>Speech and faces on the university's own machines</h3><p>The voices, listening and the patient's video face run on computers at BYU, not in a vendor's cloud.</p></li>
+        <li><span class="chip">Privacy</span><h3>Transcripts only</h3><p>The pilot keeps the written transcript of each visit and no audio recordings.</p></li>
+      </ul>
+    </section>
+
+    <section class="band" aria-labelledby="see-title">
+      <div class="wrap">
+        <h2 id="see-title">See the screens</h2>
+        <p class="section-lede">Real screens from the app, with made-up students and patients.</p>
+        <div class="screens">
+          <figure class="shot shot-computer">
+            <img src="shots/room-computer.png" width="1280" height="900" loading="lazy" alt="The exam room on a computer: the patient's face on the left, and on the right the conversation with tabs for Transcript, Exam and orders, Prescribe and Pad.">
+            <figcaption>The exam room on a computer.</figcaption>
+          </figure>
+          <figure class="shot shot-phone">
+            <img src="shots/room-phone.png" width="375" height="812" loading="lazy" alt="The exam room on a phone: the patient above, the conversation below, and a box to type a question.">
+            <figcaption>The room on a phone.</figcaption>
+          </figure>
+          <figure class="shot shot-phone">
+            <img src="shots/feedback-phone.png" width="375" height="812" loading="lazy" alt="The feedback page on a phone: the student's wrap-up and the start of the score.">
+            <figcaption>Feedback on a phone.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap faculty" aria-labelledby="faculty-title">
+      <div class="faculty-text">
+        <h2 id="faculty-title">What faculty do</h2>
+        <ul class="ticks">
+          <li>Write a patient with an AI chat that drafts the case, then edit every fact, finding and test in a form.</li>
+          <li>Try the case themselves, then sign off on it, so students only see approved versions.</li>
+          <li>Make a class (or link one from Canvas), assign a case, set the due date, attempts and time limit.</li>
+          <li>Read any visit with the evidence beside each score, override a score with a reason, and answer student challenges.</li>
+          <li>Release feedback and send final grades to Canvas, or export them.</li>
+        </ul>
+        <p><a class="btn btn-solid" href="faculty/">Open the faculty guide</a></p>
+      </div>
+      <figure class="shot shot-computer">
+        <img src="shots/review-computer.png" width="1280" height="900" loading="lazy" alt="A faculty member reviewing a visit: the transcript, the scored checklist, and a student's challenge beside one item.">
+        <figcaption>Reviewing a visit that a student challenged.</figcaption>
+      </figure>
+    </section>
+
+    <section class="band" aria-labelledby="pilot-title">
+      <div class="wrap pilot">
+        <h2 id="pilot-title">Where the pilot stands</h2>
+        <div class="honest">
+          <p><strong>This is a pilot.</strong> It is not yet a validated teaching tool, and there are no results to report.</p>
+          <ul>
+            <li>The sample patients and the scoring rubric are <strong>drafts awaiting review by School of Medicine faculty</strong>.</li>
+            <li>We have no data yet on whether it improves learning, or on how closely its scores match faculty scores.</li>
+            <li>Speech and faces run on university machines. The language models that play the patient and write the feedback are hosted services for now.</li>
+            <li>It is built by BYU Computer Science with the School of Medicine, and still changing.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap cta" aria-labelledby="cta-title">
+      <h2 id="cta-title">Start with the guide for your role</h2>
+      <div class="cta-buttons">
+        <a class="cta-card" href="student/"><span class="cta-label">Student guide</span><span class="cta-sub">Install the app, talk to a patient, read your feedback.</span></a>
+        <a class="cta-card" href="faculty/"><span class="cta-label">Faculty guide</span><span class="cta-sub">Write a patient, run a class, review and release scores. Includes TAs and admins.</span></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap">
+      <p>Virtual Patient, a standardized-patient simulator for the BYU School of Medicine. Built by BYU Computer Science.</p>
+    </div>
+  </footer>
 </body>
 </html>

@@ -1,0 +1,1071 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Virtual Patient: faculty guide</title>
+        <meta name="robots" content="noindex">
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="How faculty, teaching assistants and administrators use Virtual Patient: writing patients, running classes, reviewing visits and grades.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/guide.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-42607cba.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-7266611a.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Virtual Patient: faculty guide</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="introduction"><a class="header" href="#introduction">Introduction</a></h1>
+<p>Virtual Patient is a practice clinic for medical students. A student talks to an AI patient out loud, examines the patient, orders tests, gives a short wrap-up, and then reads feedback that points to the exact moments in the conversation behind each score.</p>
+<p>You are the faculty. You write the patients, give them to your classes, and review what students did. This guide shows you how.</p>
+<blockquote>
+<p><strong>This is a pilot.</strong> The app is new and still changing. The sample cases that come with it are drafts that the School of Medicine faculty have not yet reviewed. Please treat them as examples, not as validated teaching cases. If something here does not match what you see, tell us with the <strong>Feedback</strong> button at the top of any page.</p>
+</blockquote>
+<h2 id="what-a-student-visit-looks-like"><a class="header" href="#what-a-student-visit-looks-like">What a student visit looks like</a></h2>
+<ol>
+<li><strong>Pick a patient.</strong> Students see the patients their class assigned, plus a practice clinic that is open any time and not graded.</li>
+<li><strong>Read the door chart.</strong> Reason for visit, setting, triage vitals and the time allowed, as on a real clinic door.</li>
+<li><strong>Interview the patient.</strong> The student speaks (or types). The patient answers in a voice of their own, and on a video patient the face shows how they feel. Some facts the patient offers freely, some only when asked, and some only when the student asks directly <em>and</em> has built rapport.</li>
+<li><strong>Examine and order tests.</strong> Every case uses the same menu of exams, labs and imaging, so the menu never hints at the diagnosis. A student can also prescribe.</li>
+<li><strong>Save, study and come back.</strong> After a lab or imaging result, a student can leave the room with a study report, then return for a follow-up visit to explain the results. You can turn this off for an assignment.</li>
+<li><strong>Wrap up.</strong> The student gives a one-line summary, a ranked differential, what the results mean and a treatment plan.</li>
+<li><strong>Read the feedback.</strong> A score for each part, with the transcript turns that back it up. After feedback is released the student can write a short reflection, and can challenge a score they think is wrong.</li>
+</ol>
+<h2 id="what-faculty-do"><a class="header" href="#what-faculty-do">What faculty do</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>You want to…</th><th>Read</th></tr>
+</thead>
+<tbody>
+<tr><td>Sign in and see what needs you</td><td><a href="#signing-in-and-your-home-page">Signing in and your home page</a></td></tr>
+<tr><td>Find a case, or try one yourself</td><td><a href="#the-case-library">The case library</a></td></tr>
+<tr><td>Write a new patient</td><td><a href="#writing-a-patient">Writing a patient</a></td></tr>
+<tr><td>Approve a case for students</td><td><a href="#signing-off">Signing off</a></td></tr>
+<tr><td>Set up a class and its students</td><td><a href="#classes-and-students">Classes and students</a></td></tr>
+<tr><td>Send grades to Canvas</td><td><a href="#canvas">Canvas</a></td></tr>
+<tr><td>Give a class a case</td><td><a href="#assignments">Assignments</a></td></tr>
+<tr><td>Read a student’s visit and change a score</td><td><a href="#reviewing-visits">Reviewing visits</a></td></tr>
+<tr><td>Answer a student who disagrees</td><td><a href="#score-challenges">Score challenges</a></td></tr>
+<tr><td>Understand the grade and its status</td><td><a href="#grades">Grades</a></td></tr>
+<tr><td>See who is struggling</td><td><a href="#the-class-view">The class view</a></td></tr>
+<tr><td>Know exactly how a score is made</td><td><a href="#how-scoring-works">How scoring works</a></td></tr>
+</tbody>
+</table>
+</div>
+<p>If you are a teaching assistant, start with <a href="#for-teaching-assistants">For teaching assistants</a>. If you run the site, see <a href="#for-administrators">For administrators</a>.</p>
+<h2 id="a-fast-path-for-a-new-professor"><a class="header" href="#a-fast-path-for-a-new-professor">A fast path for a new professor</a></h2>
+<p>You can go from nothing to a graded assignment in six steps. The app’s own home page lists them and checks each one off.</p>
+<ol>
+<li>Open a case in the <a href="#the-case-library">case library</a> and <strong>Try it</strong>.</li>
+<li><a href="#signing-off">Sign off</a> on it so students can have it.</li>
+<li><a href="#classes-and-students">Make a class</a>.</li>
+<li><a href="#adding-students">Add students</a>.</li>
+<li><a href="#assignments">Assign the case</a>.</li>
+<li>When students finish, <a href="#reviewing-visits">review their visits</a> and release feedback.</li>
+</ol>
+<h2 id="good-to-know"><a class="header" href="#good-to-know">Good to know</a></h2>
+<ul>
+<li><strong>Transcripts are kept. Voice recordings are not.</strong> <a href="#privacy-what-is-kept">Privacy</a> has the full list.</li>
+<li><strong>The AI plays the patient and judges parts of the score.</strong> It is a large language model run under the university’s license. The history, workup and prescribing scores are plain counting. The rest cites the transcript, and you can change any score. See <a href="#how-scoring-works">How scoring works</a>.</li>
+<li><strong>No real patient data, ever.</strong> Every case, name and image must be invented or de-identified.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="signing-in-and-your-home-page"><a class="header" href="#signing-in-and-your-home-page">Signing in and your home page</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/faculty-home-computer.png" alt="The faculty home page: the Needs you list with a score challenge waiting and a student at risk."><span class="img-wrapper"><img src="shots/faculty-home-computer.png" alt="The faculty home page: the Needs you list with a score challenge waiting and a student at risk."></span></label></p>
+<h2 id="sign-in"><a class="header" href="#sign-in">Sign in</a></h2>
+<ol>
+<li>Open the address you were given for the site. Use a computer or an iPad. Chrome or Edge is best.</li>
+<li>Type your <strong>Email</strong> and <strong>Password</strong>, then choose <strong>Sign in</strong>.</li>
+</ol>
+<p>Your account is made by an administrator. If you do not have one, ask the person running the pilot (see <a href="#for-administrators">For administrators</a>). Pilot accounts use a password. BYU single sign-on is planned but not yet connected.</p>
+<blockquote>
+<p>If a page or the patient’s face will not load from off campus, try the BYU VPN and tell us.</p>
+</blockquote>
+<h2 id="choose-your-own-password"><a class="header" href="#choose-your-own-password">Choose your own password</a></h2>
+<p>An administrator gives you a temporary password. The first time you sign in, the app holds you on <strong>My account</strong> until you change it. Type the temporary password as your <strong>Current password</strong>, then a <strong>New password</strong> of at least 8 characters, twice. After <strong>Change password</strong>, choose <strong>Go on to the app</strong>.</p>
+<p>You can open <strong>My account</strong> again any time by choosing your name at the top. It is also where you connect Canvas (see <a href="#canvas">Canvas</a>).</p>
+<p>If you forget your password, an administrator can set a new temporary one. You will be asked to choose your own again.</p>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/getting-started-account-computer.png" alt="My account: the Change password form."><span class="img-wrapper"><img src="shots/getting-started-account-computer.png" alt="My account: the Change password form."></span></label></p>
+<h2 id="the-top-bar"><a class="header" href="#the-top-bar">The top bar</a></h2>
+<p>Faculty see <strong>Home</strong>, <strong>Classes</strong>, <strong>Cases</strong> and <strong>All visits</strong>. Administrators also see <strong>Users</strong>, <strong>Models</strong> and <strong>User feedback</strong>. Beside them:</p>
+<ul>
+<li><strong>Help</strong> opens this guide in a new tab.</li>
+<li><strong>Feedback</strong> and <strong>Wishlist</strong> send a note straight to the team. Use them freely.</li>
+<li>Your name opens <strong>My account</strong>. <strong>Sign out</strong> is next to it.</li>
+</ul>
+<p>On a phone the same links fold into a <strong>Menu</strong>.</p>
+<h2 id="your-home-page"><a class="header" href="#your-home-page">Your home page</a></h2>
+<p><strong>Home</strong> says “Welcome, “ and your name.</p>
+<h3 id="get-set-up"><a class="header" href="#get-set-up">Get set up</a></h3>
+<p>While you are new, a <strong>Get set up</strong> list shows the steps, each checked off from what you have really done:</p>
+<ol>
+<li><strong>Pick a case, or write a new patient.</strong></li>
+<li><strong>Sign off on a case.</strong> Students get a case only once a faculty member signs off.</li>
+<li><strong>Make a class.</strong></li>
+<li><strong>Add students.</strong></li>
+<li><strong>Assign a case.</strong></li>
+</ol>
+<p>The list disappears by itself when all five are done.</p>
+<h3 id="needs-you"><a class="header" href="#needs-you">Needs you</a></h3>
+<p>Below it, <strong>Needs you</strong> lists what is waiting for you. If nothing is, it says “Nothing needs you right now.”</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Heading</th><th>What it means</th><th>Where it takes you</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>score challenges waiting</strong></td><td>A student asked you to look at one score again.</td><td>The visit’s review page. See <a href="#score-challenges">Score challenges</a>.</td></tr>
+<tr><td><strong>visits waiting for your review</strong></td><td>A scored, assigned visit whose feedback you have not released, or whose grade you still have to give. Shows the oldest 8.</td><td>The visit’s review page. See <a href="#reviewing-visits">Reviewing visits</a>.</td></tr>
+<tr><td><strong>Students at risk</strong></td><td>Students who may miss an assignment, or are scoring low. Only for assignments that have opened and are not more than 30 days overdue.</td><td>The assignment’s <a href="#the-class-view">class view</a>.</td></tr>
+<tr><td><strong>cases waiting for a sign-off</strong></td><td>A saved case version nobody has signed off.</td><td>The case. See <a href="#signing-off">Signing off</a>.</td></tr>
+<tr><td><strong>Recent comments on cases</strong></td><td>What colleagues wrote on cases.</td><td>The case editor.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Practice visits and your own test visits never wait for review.</p>
+<p>The home page only counts classes you teach. Administrators see every class.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="the-case-library"><a class="header" href="#the-case-library">The case library</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/case-library-computer.png" alt="The case library: a table of cases with their status, sign-off and version."><span class="img-wrapper"><img src="shots/case-library-computer.png" alt="The case library: a table of cases with their status, sign-off and version."></span></label></p>
+<p>Choose <strong>Cases</strong> at the top. Everything you and your colleagues have written is here. The library is shared: every faculty member sees every case, whichever class they teach.</p>
+<h2 id="find-a-case"><a class="header" href="#find-a-case">Find a case</a></h2>
+<p>Use the boxes above the table:</p>
+<ul>
+<li><strong>Search</strong> by title or the patient’s name.</li>
+<li><strong>Specialty</strong> and <strong>Level</strong> (Preclinical or Clerkship). They appear when the library has more than one of each.</li>
+<li><strong>Status</strong>: <strong>Needs a sign-off</strong>, <strong>Approved</strong> or <strong>Archived</strong>.</li>
+<li><strong>Made by</strong>: the author.</li>
+</ul>
+<p>The table shows each case’s specialty and level, its status, who <strong>Signed off</strong> on it, how many <strong>Open comments</strong> it has, whether it is in the <strong>Practice library</strong>, its <strong>Version</strong>, and who made it and when it was last updated.</p>
+<p>Read the <strong>Status</strong> this way:</p>
+<ul>
+<li><strong>Draft</strong>: saved, but not approved. Students cannot have it.</li>
+<li><strong>Approved</strong>: a faculty member signed off. Students and assignments can use it.</li>
+<li><strong>Archived</strong>: retired. Students cannot start it and it cannot be assigned.</li>
+</ul>
+<p>If a case has a newer version than the one students get, the <strong>Version</strong> column says “Students get v2” (or whichever). See <a href="#signing-off">Signing off</a>.</p>
+<p>Above the table you may also see <strong>Your unfinished patients</strong>, which are private drafts you started in the editor, and <strong>Your earlier AI conversations</strong>, from before the assistant moved into the editor.</p>
+<h2 id="write-or-import"><a class="header" href="#write-or-import">Write or import</a></h2>
+<ul>
+<li><strong>New patient</strong> opens the case editor. See <a href="#writing-a-patient">Writing a patient</a>.</li>
+<li><strong>Import case file</strong> takes a <code>.case.yaml</code> or <code>.case.zip</code> file. See <a href="#case-files">Case files</a>.</li>
+</ul>
+<h2 id="a-cases-page"><a class="header" href="#a-cases-page">A case’s page</a></h2>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/case-library-case-computer.png" alt="A case’s page: the patient, what is graded, its sign-off, and Assign it."><span class="img-wrapper"><img src="shots/case-library-case-computer.png" alt="A case’s page: the patient, what is graded, its sign-off, and Assign it."></span></label></p>
+<p>Choose a case’s title to open its page. It is the read view of the case:</p>
+<ul>
+<li><strong>The patient</strong>: name, age, reason for visit, setting, the <strong>Diagnosis</strong> (marked “students never see it”), the time limit, and whether it is in the practice library.</li>
+<li><strong>What’s graded</strong>: each part of the score with its share, such as “Checklist, 30%”. A part that cannot be scored on a visit is dropped and the others fill its share. The list shows only the parts this case can actually score.</li>
+<li><strong>Sign-off</strong>: where approval stands.</li>
+<li><strong>Assign it</strong>: the classes you can give it to (see below).</li>
+</ul>
+<p>Across the top:</p>
+<ul>
+<li><strong>Try it</strong> starts an interview as a student would see it. It is not graded and not shown to students.</li>
+<li><strong>Edit</strong> opens the editor.</li>
+<li><strong>Download case file</strong> saves the case as a file.</li>
+</ul>
+<h2 id="try-a-case-yourself"><a class="header" href="#try-a-case-yourself">Try a case yourself</a></h2>
+<p>Choose <strong>Try it</strong>. You enter the exam room as a student. Talk to the patient (hold the talk button or the space bar while you speak, or use hands-free with a headset), or type. Examine the patient, order tests, end the visit and read the feedback.</p>
+<p>Try it before you sign off. Look for:</p>
+<ul>
+<li>Does the patient volunteer what you meant them to, and hold back what you meant them to hold back?</li>
+<li>Do the exam and test results match the diagnosis?</li>
+<li>Does the feedback credit the questions you expected?</li>
+</ul>
+<p>Your test visit is kept with your own visits, and shows in <strong>All visits</strong>. It never counts as a student’s attempt.</p>
+<p>From the editor you can also choose <strong>Interview this patient yourself</strong> in the Review panel. It uses the last <em>saved</em> version, not unsaved edits, and the app warns you if the two differ.</p>
+<h2 id="assign-it"><a class="header" href="#assign-it">Assign it</a></h2>
+<p>On an approved case, <strong>Assign it</strong> lists your classes. Choose one and the class page opens its <strong>Assign a patient</strong> form with this case already picked. See <a href="#assignments">Assignments</a>.</p>
+<p>On a case that is not approved, <strong>Assign it</strong> says “Only an approved case can be assigned. Sign off on it first.” If you have no classes yet, it points you to <strong>Make a class</strong>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="writing-a-patient"><a class="header" href="#writing-a-patient">Writing a patient</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/writing-a-patient-editor-computer.png" alt="The case editor: the AI assistant at the top, the six steps on the left, the checks on the right."><span class="img-wrapper"><img src="shots/writing-a-patient-editor-computer.png" alt="The case editor: the AI assistant at the top, the six steps on the left, the checks on the right."></span></label></p>
+<p>A patient is a <em>case</em>: who they are, what they know, what an exam or test shows, and how a visit is graded. You write one in the <strong>case editor</strong>. Choose <strong>Cases</strong>, then <strong>New patient</strong>.</p>
+<blockquote>
+<p><strong>No real patient data.</strong> Invent the name, the history and the details. Case images must be de-identified teaching images. Never type anything about a real person.</p>
+</blockquote>
+<h2 id="two-ways-to-start"><a class="header" href="#two-ways-to-start">Two ways to start</a></h2>
+<p>You can mix them.</p>
+<ol>
+<li><strong>Describe the patient to the assistant.</strong> This is where most professors start.</li>
+<li><strong>Fill in the six steps yourself</strong>, in any order.</li>
+</ol>
+<h3 id="the-ai-assistant"><a class="header" href="#the-ai-assistant">The AI assistant</a></h3>
+<p>At the top of the editor is a box titled <strong>Describe the patient</strong> (on a saved case, <strong>Change this patient with AI</strong>). Tell it about the patient in a paragraph, the way you would dictate a note: who they are and why they came in. For example, “Maria Lopez, 34, a teacher with six weeks of morning headaches that wake her.”</p>
+<p>It works in two steps, because writing a whole patient takes a minute or two and a conversation should not wait.</p>
+<p><strong>Talk.</strong> Choose <strong>Send</strong>. The assistant answers in seconds, and asks a few questions at a time, as a colleague would taking a history. Talking never changes the steps below. When it has enough, it says so, and <strong>Build the patient</strong> turns blue. You can keep adding details.</p>
+<p><strong>Build.</strong> Choose <strong>Build the patient</strong>. It writes the whole patient into the six steps. This takes a minute or two, and the steps are locked until it is done so nothing you type is lost. Afterwards you see:</p>
+<ul>
+<li><strong>What changed</strong>,</li>
+<li><strong>Questions for you</strong>,</li>
+<li><strong>Worth a look</strong>, links that jump to the step and field to check,</li>
+<li><strong>Things I filled in: check these</strong>, the assistant’s own assumptions.</li>
+</ul>
+<p>If you do not like the result, choose <strong>Undo this change</strong>. To change the patient later, talk it over, then choose <strong>Update the patient</strong>.</p>
+<p><strong>Dictate.</strong> Choose <strong>Dictate</strong>, talk, then <strong>Stop dictating</strong>. The words land in the box so you can fix a misheard drug name before you send. The assistant reads its reply aloud after you dictate; untick <strong>Read replies aloud after I dictate</strong> to stop that, or choose <strong>Stop reading</strong>. Everything spoken is also in the chat as text. Your recording is not kept, only the words.</p>
+<p>The assistant is a language model. It can be wrong or invent things, so read what it built. You are the author.</p>
+<h2 id="the-six-steps"><a class="header" href="#the-six-steps">The six steps</a></h2>
+<p>The steps are listed down the left. Click one, or use <strong>Next</strong>. A tag beside each says how much is left (“2 to do”), and a check mark means it is done. Your work saves itself.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Step</th><th>What goes in it</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>1. The case</strong></td><td>Title (students see it, so never the diagnosis), a summary for faculty, specialty, learner level, time limit, how labs show, test menu, parts of the encounter, learning objectives, tags, faculty notes, and optional test packs.</td></tr>
+<tr><td><strong>2. Who the patient is</strong></td><td>Name, age, sex, occupation, background, personality, how they feel and talk. Allergies. Five behavior dials. What they think and fear. Their <strong>voice</strong> and <strong>face</strong>, with a preview.</td></tr>
+<tr><td><strong>3. The door chart</strong></td><td>What the student reads before going in: <strong>Reason for visit</strong> (it must not give away the diagnosis), <strong>Setting</strong>, and <strong>Triage vitals</strong>.</td></tr>
+<tr><td><strong>4. The condition</strong></td><td>The diagnosis (never shown to students), chief complaint, the opening statement, the <strong>Facts</strong> the patient knows, and the <strong>Results</strong> of exams and tests.</td></tr>
+<tr><td><strong>5. Grading</strong></td><td>What each part is worth, the needed tests and budget, prescribing, the checklist, the expected differential, key management points and teaching points.</td></tr>
+<tr><td><strong>6. Sign-off</strong></td><td>Who signed off on this version. See <a href="#signing-off">Signing off</a>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Most fields have a hint. Rarely used ones sit behind an <strong>Advanced</strong> fold.</p>
+<h3 id="step-1-the-case"><a class="header" href="#step-1-the-case">Step 1: the case</a></h3>
+<ul>
+<li><strong>Time limit (minutes)</strong>: the total time in the room across visits. Empty means no timer. On an assignment, a minute past the limit the room refuses new turns and orders, the wrap-up stays open 10 more minutes, then the visit ends. In practice the clock is only a guide.</li>
+<li><strong>How labs show</strong>: <strong>Ranges and H/L flags</strong>, or <strong>Values only</strong>. An assignment can override it.</li>
+<li><strong>Test menu</strong>: <strong>Show the tests, as cards by type</strong>, or <strong>Search only: students name what they want</strong>. An assignment can override it.</li>
+<li><strong>Parts of the encounter</strong>: History is always on. You can turn on or off Exam, Orders and Wrap-up.</li>
+<li><strong>Test packs</strong>: extra tests on this case’s menu: Pediatric, Emergency or Obstetric.</li>
+</ul>
+<h3 id="step-2-who-the-patient-is"><a class="header" href="#step-2-who-the-patient-is">Step 2: who the patient is</a></h3>
+<p>The five dials run from 1 to 5, and 3 is an ordinary patient: <strong>Talkativeness</strong>, <strong>Forthcoming</strong>, <strong>Assertiveness</strong>, <strong>Emotional intensity</strong> and <strong>Patience</strong>. On <strong>Forthcoming</strong>, 1 means the patient needs a specific question for every fact. <strong>Patience</strong> is how they take being rushed or interrupted.</p>
+<p><strong>Sex</strong> also picks women’s lab ranges. Give a <strong>Weight (kg)</strong> for a child if the case lists drugs, so doses can be checked.</p>
+<p>The <strong>Voice and face</strong> pickers let you listen and watch before you save. A video or 3D patient shows the mood the conversation puts them in. An administrator can turn mood off for the whole site.</p>
+<p><strong>Other people in the room</strong> (a parent, a spouse, an interpreter) is marked <strong>Not used by students yet</strong>. You can fill it in, but the patient speaks alone for now.</p>
+<h3 id="step-4-facts-and-when-the-patient-says-them"><a class="header" href="#step-4-facts-and-when-the-patient-says-them">Step 4: facts, and when the patient says them</a></h3>
+<p>Each fact has a <strong>Category</strong> (history of present illness, medications, family history and so on), a <strong>Topic</strong> (what a question must be about), and <strong>What the patient says, in their words</strong>. The key choice is <strong>When they’ll say it</strong>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Setting</th><th>In the app</th><th>What it means</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Volunteers it</strong></td><td><code>volunteer</code></td><td>The patient brings it up without being asked.</td></tr>
+<tr><td><strong>When asked</strong></td><td><code>on_ask</code></td><td>The student must ask about the topic.</td></tr>
+<tr><td><strong>When asked directly, with rapport</strong></td><td><code>trust</code></td><td>The student must ask directly <em>and</em> have built rapport first. A cold or rushed question gets a milder answer, and the fact does not count until it comes out.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Use the third kind for what a real patient hides at first: alcohol, a worry, a family secret. It is what makes the history score reward good interviewing, not just good questions.</p>
+<p>The history checklist counts a fact when the patient <em>actually revealed it</em> during the visit, so be generous with facts. A question the case does not cover gets an improvised answer and is flagged to you on a review page under “Case gaps”, so you can add the fact later.</p>
+<h3 id="step-4-exam-and-test-results"><a class="header" href="#step-4-exam-and-test-results">Step 4: exam and test results</a></h3>
+<p><strong>Add a row only where a result differs from normal.</strong> Anything you do not list comes back with the standard menu’s normal result. The same menu of about 80 exams, labs and imaging is used for every case, so the menu never hints at the diagnosis.</p>
+<p>Pick the <strong>Test</strong> from the menu. Write a <strong>Written result</strong>, and for a lab add the <strong>Values that differ from normal</strong>. A box titled <strong>What the student sees</strong> previews the lab with its flags and ranges as the patient’s sex and age set them. You can set a result to come back <strong>As soon as it’s ordered</strong> or <strong>At the next visit</strong>.</p>
+<p>Images (such as an X-ray) attach to a result. Students see an image only after they order that test. You must confirm each image has no patient information, including text burned into the picture, and record its source and license.</p>
+<h3 id="step-5-grading"><a class="header" href="#step-5-grading">Step 5: grading</a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/writing-a-patient-grading-computer.png" alt="Step 5, Grading: what each section is worth, needed tests and the budget."><span class="img-wrapper"><img src="shots/writing-a-patient-grading-computer.png" alt="Step 5, Grading: what each section is worth, needed tests and the budget."></span></label></p>
+<p><strong>What each section is worth</strong> is a percent for the <strong>History checklist</strong>, <strong>Communication</strong>, <strong>Clinical reasoning</strong>, <strong>Workup</strong>, <strong>Follow-up</strong>, <strong>Treatment plan</strong> and <strong>Prescribing</strong>. They should add up to 100. A section that cannot be scored on a visit is dropped and the others fill its share.</p>
+<p><strong>Needed tests.</strong> Mark only the tests a competent student would order. They earn credit and set the test budget at Medicare prices. A running box shows <strong>Needed tests</strong>, <strong>Room to explore</strong> and <strong>Budget</strong>. Any other test may be ordered and costs points only if the student’s total goes over the budget. Students see the budget only in their feedback.</p>
+<p><strong>Prescribing.</strong> List <strong>Needed drugs</strong>, each with the lowest and highest right dose, the unit, and the routes that count. List <strong>Wrong drugs</strong> with points off. A drug the patient is allergic to costs points without being listed. Prescribing counts only if you give it a percent above. Each needed drug earns half for the drug, about a third for the dose, and the rest for the route. The app’s drug list has usual doses, but some are marked <strong>Draft, not yet reviewed by faculty</strong>. Give the right range yourself to be sure. Nothing warns the student at order time.</p>
+<p><strong>Checklist.</strong> Each item has <strong>What to ask</strong>, the <strong>Facts that count</strong>, and <strong>Must not miss</strong> for critical items. Add <strong>Expected differential</strong> (scores reasoning), <strong>Key management points</strong> (score the treatment plan; with none, there is no plan score) and <strong>Teaching points</strong> (shown with released feedback).</p>
+<h2 id="what-students-lose-if-a-part-is-empty"><a class="header" href="#what-students-lose-if-a-part-is-empty">What students lose if a part is empty</a></h2>
+<p>The editor never blocks you for leaving something out, but it tells you the cost. The <strong>If you save now</strong> box under the steps and the <strong>Checks</strong> panel say it in plain words:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>If this is empty</th><th>Students get</th></tr>
+</thead>
+<tbody>
+<tr><td>Facts</td><td>A patient with nothing to reveal who says “I’m not sure” to most questions.</td></tr>
+<tr><td>Results</td><td>Every exam and test comes back normal.</td></tr>
+<tr><td>Checklist</td><td>An unscored history, and no feedback on what they missed. Its share moves to the other sections.</td></tr>
+<tr><td>Needed tests</td><td>An unscored workup and no test budget.</td></tr>
+<tr><td>Expected differential</td><td>Clinical reasoning scored against nothing, so the score means much less.</td></tr>
+<tr><td>Key management points</td><td>No plan score.</td></tr>
+<tr><td>Teaching points</td><td>No teaching points in the feedback.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Checks</strong> also lists <strong>things to fix before you can save</strong> (click one to jump to the field) and <strong>Worth a look (you can still save)</strong> advice, such as a needed test with no finding, percentages that do not add to 100, or a lab value that does not fit a related one. Choose <strong>Check</strong> to run the checks on the server.</p>
+<h2 id="saving"><a class="header" href="#saving">Saving</a></h2>
+<p>Your work saves itself as a private <strong>draft</strong> a moment after you stop typing, with no checks. You can stop and carry on from any computer. A draft is yours alone, and appears under <strong>Your unfinished patients</strong> in the case library.</p>
+<p>A draft is not the case. Nothing reaches the library until you choose <strong>Create case</strong> (a new patient) or <strong>Save new version</strong> (a saved case) in the bar at the bottom. <strong>Discard draft</strong> throws it away.</p>
+<ul>
+<li>A new case is saved as a draft case. A saved case becomes a new version, and goes back to <strong>Draft</strong> until it is signed off again.</li>
+<li><strong>Show in the student practice library</strong> puts an approved case in the students’ practice clinic.</li>
+<li>If a colleague saved a newer version first, your draft cannot be saved over it. The editor says so, and offers <strong>Start again from the newest version</strong>.</li>
+<li>The library is shared, so any faculty member can open and edit any case.</li>
+</ul>
+<p>Under <strong>The whole case (YAML)</strong> the same case is shown as text, including anything the forms do not cover. You rarely need it.</p>
+<h2 id="case-files"><a class="header" href="#case-files">Case files</a></h2>
+<p>A case can be saved as a file and imported again. This is for backups, moving a case between sites, and outside tools.</p>
+<ul>
+<li><strong>Download case file</strong> (on a case’s page or in the editor) saves the last saved version as a <code>.case.yaml</code>, or a <code>.case.zip</code> if it has images.</li>
+<li><strong>Import case file</strong> in the library checks the file and shows what it will do: create a new case, or save a new version of the case with the same id. Nothing is saved until you confirm. If the file has images you must confirm they are de-identified. An import is always a draft.</li>
+</ul>
+<h2 id="before-you-hand-it-over"><a class="header" href="#before-you-hand-it-over">Before you hand it over</a></h2>
+<ol>
+<li>Choose <strong>Check</strong> and clear the <strong>things to fix</strong>.</li>
+<li><strong>Try it</strong> yourself (see <a href="#try-a-case-yourself">The case library</a>).</li>
+<li>Save, then <a href="#signing-off">sign off</a>.</li>
+</ol>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="signing-off"><a class="header" href="#signing-off">Signing off</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/sign-off-review-computer.png" alt="The editor’s Review panel with the sign-off checkbox, and the Comments panel below it."><span class="img-wrapper"><img src="shots/sign-off-review-computer.png" alt="The editor’s Review panel with the sign-off checkbox, and the Comments panel below it."></span></label></p>
+<p>Students can only meet an <strong>approved</strong> case, and a case becomes approved when a faculty member <strong>signs off</strong> on it. A sign-off says: “I checked this version of the case for clinical accuracy.”</p>
+<h2 id="why"><a class="header" href="#why">Why</a></h2>
+<p>The patient’s history, the exam and test results, and the grading all come from what you wrote or what the assistant built from it. The AI can sound confident and still be wrong. Sign-off puts a named faculty member’s judgment between a draft and a student.</p>
+<p>For the same reason:</p>
+<ul>
+<li><strong>Only an approved case can be assigned.</strong> The assignment form lists approved cases only.</li>
+<li><strong>Only an approved case reaches the student practice library</strong>, and only if you ticked <strong>Show in the student practice library</strong>.</li>
+<li><strong>Archived</strong> cases cannot be started or assigned.</li>
+</ul>
+<p>The sample cases that come with the app are drafts that have not been reviewed by School of Medicine faculty. Review them before you rely on them.</p>
+<h2 id="how-to-sign-off"><a class="header" href="#how-to-sign-off">How to sign off</a></h2>
+<ol>
+<li>Save the case. Sign-off is on a <em>saved version</em>, so a brand new patient needs <strong>Create case</strong> first.</li>
+<li>Try it yourself (see <a href="#try-a-case-yourself">The case library</a>).</li>
+<li>Open the case in the editor. The <strong>Review</strong> panel is on the right.</li>
+<li>Tick <strong>I have checked this version of the case for clinical accuracy.</strong></li>
+<li>Add a <strong>Note (optional)</strong>.</li>
+<li>Choose <strong>Sign off and approve version N</strong>.</li>
+</ol>
+<p>You can sign off on a case you wrote. Any faculty member can. If the editor has unsaved changes, the app warns you: signing off approves the last <em>saved</em> version, not what is on the screen.</p>
+<p>Open comments do not stop you. The panel tells you how many are open and says you can still sign off.</p>
+<p>After you sign off, the panel and the case’s page show who signed off and when. <strong>6. Sign-off</strong> lists the history. The case library shows the name in <strong>Signed off by</strong>.</p>
+<h2 id="when-you-save-again"><a class="header" href="#when-you-save-again">When you save again</a></h2>
+<p>A sign-off covers one version. Saving a new version returns the case to <strong>Draft</strong> and it needs a new sign-off. Until then:</p>
+<ul>
+<li>Students keep getting the last approved version. The library says so (“Students get v2”).</li>
+<li>The case cannot be assigned again until it is approved.</li>
+</ul>
+<p>From <strong>Review</strong> you can also:</p>
+<ul>
+<li><strong>Return to draft</strong>: mark an approved case as not approved.</li>
+<li><strong>Archive</strong>: retire it.</li>
+<li><strong>Interview this patient yourself</strong>: try the last saved version.</li>
+</ul>
+<p>An <strong>administrator</strong> also sees <strong>Approve without a sign-off</strong>. It approves a version with no faculty checking (a demo, say), and the record says so.</p>
+<h2 id="comments"><a class="header" href="#comments">Comments</a></h2>
+<p>Below Review is <strong>Comments</strong>. Faculty and administrators can comment on a case. Students never see them.</p>
+<ol>
+<li>Choose what the comment is <strong>About</strong>: <strong>The whole case</strong>, the open step, or the field you last clicked.</li>
+<li>Write it and choose <strong>Add comment</strong>.</li>
+<li>A colleague can <strong>Reply</strong>, and anyone can <strong>Resolve</strong> it. A resolved thread can be <strong>Reopen</strong>ed; <strong>Show resolved</strong> lists them.</li>
+</ol>
+<p>Click a comment’s “about” link to jump to the field. Comments stay with the case across versions, and each one notes which version it was written on.</p>
+<p>Open comments show in the library’s <strong>Open comments</strong> column, and recent ones appear in <strong>Needs you</strong> on your home page.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="classes-and-students"><a class="header" href="#classes-and-students">Classes and students</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/classes-students-computer.png" alt="A class’s Students tab: the class list upload, the class list with statuses, and the students in the class."><span class="img-wrapper"><img src="shots/classes-students-computer.png" alt="A class’s Students tab: the class list upload, the class list with statuses, and the students in the class."></span></label></p>
+<p>A <strong>class</strong> is a group of students you teach together. It is where assignments, grades, students and teaching assistants live. Students see a class’s assignments in their clinic.</p>
+<h2 id="make-a-class"><a class="header" href="#make-a-class">Make a class</a></h2>
+<ol>
+<li>Choose <strong>Classes</strong> at the top.</li>
+<li>Type a <strong>New class name</strong> (for example “MED 501”) and a <strong>Term</strong> (for example “Summer 2027”).</li>
+<li>Choose <strong>Create</strong>.</li>
+</ol>
+<p>You are the class’s <strong>owner</strong>. The app opens its <strong>Students</strong> tab. Class names must be different from each other.</p>
+<p>The <strong>Classes</strong> list shows each class with its number of students (and how many are waiting for an account) and whether it is yours or you are a TA. A professor sees only the classes they teach; administrators see all of them. There is no way to delete a class yet.</p>
+<p>A class page has five tabs: <strong>Assignments</strong>, <strong>Gradebook</strong>, <strong>Students</strong>, <strong>Teaching staff</strong> and <strong>Canvas</strong>.</p>
+<h2 id="adding-students"><a class="header" href="#adding-students">Adding students</a></h2>
+<p>Students need accounts first. An administrator makes accounts (see <a href="#for-administrators">For administrators</a>). Then you can add them in either of two ways, and mix them.</p>
+<h3 id="upload-a-class-list"><a class="header" href="#upload-a-class-list">Upload a class list</a></h3>
+<p>On the <strong>Students</strong> tab, under <strong>Class list</strong>, choose a file. It must be a CSV, one of:</p>
+<ul>
+<li>a <strong>Canvas gradebook export</strong> (in Canvas, Grades, then Export), or</li>
+<li>a plain list with a header that has <code>name</code> and at least one of <code>byu_id</code>, <code>netid</code> or <code>email</code>.</li>
+</ul>
+<p>The app reads the file and shows a preview before it changes anything: how many students, how many are <strong>New</strong>, <strong>Already on the list</strong>, and <strong>Would be dropped</strong>. Lines it cannot read are listed as skipped, with the line number and the reason. If it looks right, choose <strong>Use this class list</strong>. Otherwise <strong>Cancel</strong>. When the new list would drop anyone, the button says how many, for example <strong>Use this class list (removes 3 students)</strong>, and the page asks once more before it applies: choose <strong>Yes, remove 3 students</strong>, or <strong>Go back</strong>.</p>
+<blockquote>
+<p><strong>An upload is the whole class list.</strong> Anyone on the class list who is not in the new file is dropped. Check <strong>Would be dropped</strong> before you apply it.</p>
+</blockquote>
+<p>Only the class’s owner (or an administrator) can upload a class list. The file may hold up to 2,000 students.</p>
+<h3 id="how-a-row-is-matched-to-an-account"><a class="header" href="#how-a-row-is-matched-to-an-account">How a row is matched to an account</a></h3>
+<p>For each row the app looks for an account by, in order:</p>
+<ol>
+<li><strong>BYU ID</strong>. In a Canvas export this is the <em>SIS User ID</em>.</li>
+<li><strong>NetID</strong>. In a Canvas export, the <em>SIS Login ID</em>.</li>
+<li><strong>Email</strong>.</li>
+</ol>
+<p>If it finds one, the student joins the class at once. If not, the row waits as <strong>Waiting for an account</strong>. When someone with a matching BYU ID, NetID or email gets an account, they join automatically, with no further step from you. An administrator importing accounts can also name the class.</p>
+<p>The class list table shows each row as <strong>In the class</strong>, <strong>Waiting for an account</strong> or <strong>Dropped</strong>. The header says how many are waiting.</p>
+<h3 id="add-a-student-by-hand"><a class="header" href="#add-a-student-by-hand">Add a student by hand</a></h3>
+<p>Under <strong>Students</strong>, type in <strong>Add a student by hand</strong>: part of a name, email or NetID, at least two letters. Matching student accounts appear. Choose <strong>Add</strong>. If no one matches, “They may need an account first.”</p>
+<p>Students added by hand have no Canvas ID, so Canvas may not match them when you import grades.</p>
+<h2 id="remove-a-student"><a class="header" href="#remove-a-student">Remove a student</a></h2>
+<p>On the <strong>Students</strong> tab, choose <strong>Remove</strong> beside the name, then <strong>Yes, remove</strong>. The student’s visits and grades stay. If they were on the class list, they come off it too, and uploading a list that still names them adds them back.</p>
+<p>If the class is linked to Canvas, the class list is refreshed from Canvas each night. Remove the student from the Canvas course too, or they come back the next day.</p>
+<h2 id="teaching-staff"><a class="header" href="#teaching-staff">Teaching staff</a></h2>
+<p>The <strong>Teaching staff</strong> tab lists the owner and any <strong>TAs</strong>. The owner adds a TA by typing the person’s email under <strong>Add TA</strong> and choosing <strong>Add TA</strong>. A TA needs a faculty (or administrator) account, because staff use the faculty pages. Choose <strong>Remove</strong> to take a TA off. See <a href="#for-teaching-assistants">For teaching assistants</a> for what a TA can do.</p>
+<p>An administrator can also hand the class to another faculty member with <strong>Make owner</strong>. The old owner stays on as a TA.</p>
+<h2 id="canvas-and-the-gradebook"><a class="header" href="#canvas-and-the-gradebook">Canvas and the gradebook</a></h2>
+<p>The <strong>Canvas</strong> tab links the class to a Canvas course. See <a href="#canvas">Canvas</a>. The <strong>Gradebook</strong> tab is covered in <a href="#grades">Grades</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="canvas"><a class="header" href="#canvas">Canvas</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/canvas-gradebook-computer.png" alt="A class’s Gradebook tab, with Download for Canvas and a column for each assignment."><span class="img-wrapper"><img src="shots/canvas-gradebook-computer.png" alt="A class’s Gradebook tab, with Download for Canvas and a column for each assignment."></span></label></p>
+<p>You can move class lists and grades between Virtual Patient and Canvas in two ways. The file way always works. The connected way is automatic but must be turned on for your site.</p>
+<blockquote>
+<p><strong>Status.</strong> The Canvas connection is new. As of the app’s Canvas document (2026-11-20) it has been tested against a practice copy of Canvas, not yet against BYU’s. It is off on a site until the site has been given a key. If <strong>My account</strong> says “Canvas connections aren’t turned on for this site”, use the files below. Please start with one small class and check Canvas yourself.</p>
+</blockquote>
+<h2 id="files-always-available"><a class="header" href="#files-always-available">Files (always available)</a></h2>
+<p><strong>Bring in a class list.</strong> In Canvas, open Grades, then Export. Upload that file on the class’s <strong>Students</strong> tab. See <a href="#upload-a-class-list">Classes and students</a>. The app reads names and IDs only. It reads no grades from the file.</p>
+<p><strong>Send grades to Canvas.</strong> On a class’s <strong>Gradebook</strong> tab, or an assignment’s page, choose <strong>Download for Canvas</strong>. In Canvas open Grades, then Import, and choose the file.</p>
+<ul>
+<li>The file holds only <strong>final</strong> grades. A grade that is not final yet is left blank, and Canvas leaves a blank alone.</li>
+<li>If the assignment is linked to a Canvas assignment, the column carries its Canvas ID so Canvas matches it with no questions. Otherwise Canvas matches by name or offers to make a new assignment.</li>
+<li>The file matches students by their Canvas ID, then SIS User ID, then SIS Login ID. A student you added by hand has none of these, so Canvas may not match them.</li>
+</ul>
+<h2 id="connecting-your-canvas-account"><a class="header" href="#connecting-your-canvas-account">Connecting your Canvas account</a></h2>
+<p>This is the automatic way. It uses <em>your own</em> access to Canvas, so the app can see and change only what you can.</p>
+<ol>
+<li>Open <strong>My account</strong> (choose your name at the top) and find the <strong>Canvas</strong> panel.</li>
+<li>Follow its steps: in Canvas settings, under <strong>Approved Integrations</strong>, choose <strong>+ New Access Token</strong>. For <strong>Purpose</strong> type “Virtual Patient”. Leave <strong>Expires</strong> blank or pick the end of the semester.</li>
+<li><strong>Generate Token</strong> and copy it. Canvas shows it only once.</li>
+<li>Paste it into <strong>Canvas access token</strong> and choose <strong>Connect Canvas</strong>.</li>
+</ol>
+<p>The app checks it with Canvas and shows “Connected as” your Canvas name. The token is kept encrypted, never shown again, and never sent to your browser.</p>
+<p>To stop it, choose <strong>Disconnect Canvas</strong> (the app deletes your token), or delete the token in Canvas. If Canvas has no <strong>New Access Token</strong> button for you, your school has turned tokens off; use the files. If a token expires or is revoked, the page says “Canvas stopped accepting your token”. Make a new one and connect again. Until then, grades wait and show as not sent.</p>
+<h2 id="link-a-class-to-a-course"><a class="header" href="#link-a-class-to-a-course">Link a class to a course</a></h2>
+<p>Only a class’s owner (or an administrator) can do this.</p>
+<ol>
+<li>Open the class, then the <strong>Canvas</strong> tab.</li>
+<li>Under <strong>Canvas course</strong>, choose one of the courses you teach, then <strong>Link this course</strong>.</li>
+</ol>
+<p>The app lists only courses where you are a teacher or TA. Once linked:</p>
+<ul>
+<li>The class list comes from Canvas. Choose <strong>Update class list from Canvas</strong> to see a preview, then <strong>Use this class list</strong>. If it would drop anyone, the button says how many and the page asks first. It also updates itself each night around 3 a.m. Mountain time. The tab shows when it was last checked. A list that comes back empty is ignored, so a class is never emptied by mistake.</li>
+<li>Final grades go to Canvas with the account of the person who linked the class. The tab says whose.</li>
+<li>The class page shows a badge: <strong>Canvas: (course name)</strong>, <strong>Canvas: needs attention</strong> or <strong>Not linked to Canvas</strong>.</li>
+</ul>
+<p><strong>Unlink</strong> stops grades going to Canvas.</p>
+<h2 id="link-an-assignment"><a class="header" href="#link-an-assignment">Link an assignment</a></h2>
+<p>When you make an assignment (or later, on its page) you can pick the Canvas assignment its grades go to. Make the Canvas assignment first. Names that end in “-vp” are listed first.</p>
+<p>When you link one, Canvas’s points and due date replace the ones in the app.</p>
+<p>Then:</p>
+<ul>
+<li>Each grade is sent as it becomes <strong>final</strong> (see <a href="#grades">Grades</a>), as a number of points.</li>
+<li>Nothing is sent when Canvas already has the grade the app last sent.</li>
+<li>Before it writes, the app reads Canvas’s grade. If someone changed it in Canvas, the app leaves it alone and shows <strong>Changed in Canvas</strong>. Choose <strong>Send ours</strong> beside that student to overwrite it on purpose.</li>
+<li>The <strong>Canvas</strong> column on the assignment’s grades table says <strong>Sent</strong>, <strong>Sending</strong>, <strong>Not sent</strong>, <strong>Changed in Canvas</strong> or <strong>Not in the Canvas course</strong>. A student with no Canvas ID is <strong>Not in the Canvas course</strong>.</li>
+<li><strong>Send to Canvas now</strong> sends what Canvas does not have yet.</li>
+<li>The app never removes a grade from Canvas. If you reopen a grade here, Canvas keeps the old one.</li>
+</ul>
+<h2 id="exactly-what-the-app-does-in-canvas"><a class="header" href="#exactly-what-the-app-does-in-canvas">Exactly what the app does in Canvas</a></h2>
+<p>The app only reads and writes what is listed in the technical document <code>docs/canvas.md</code>, which BYU reviews:</p>
+<ul>
+<li><strong>Reads:</strong> who you are (once, to test the token); the courses you teach; the students in a linked course (class list, and each night); the linked course’s assignments; one assignment when you link it; and one student’s grade just before the app writes it.</li>
+<li><strong>Writes:</strong> one thing only, a student’s grade as a number of points, on an assignment you linked.</li>
+<li>It never creates or changes anything else in Canvas: no assignments, comments, files, enrollments or messages.</li>
+<li>Only the app’s server talks to Canvas. Your browser never does.</li>
+<li>Nothing from Canvas goes to the AI models.</li>
+</ul>
+<h2 id="if-something-goes-wrong"><a class="header" href="#if-something-goes-wrong">If something goes wrong</a></h2>
+<ul>
+<li><strong>“Needs attention”</strong> on the class: the page says why, such as the course is gone or your token stopped working.</li>
+<li>A grade is <strong>Not sent</strong>: it says why under the status. Choose <strong>Send ours</strong> or <strong>Send to Canvas now</strong> after you fix it.</li>
+<li>A student keeps coming back after you removed them: remove them from the Canvas course too.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="assignments"><a class="header" href="#assignments">Assignments</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/assignments-form-computer.png" alt="The Assign a patient form on a class page, with the case already chosen."><span class="img-wrapper"><img src="shots/assignments-form-computer.png" alt="The Assign a patient form on a class page, with the case already chosen."></span></label></p>
+<p>An <strong>assignment</strong> gives one approved case to one class, with a due date, a number of attempts and a few choices about how it runs. Students see it in their clinic.</p>
+<h2 id="make-an-assignment"><a class="header" href="#make-an-assignment">Make an assignment</a></h2>
+<p>You can start from either place:</p>
+<ul>
+<li>On the class’s <strong>Assignments</strong> tab, choose <strong>Assign a patient</strong>.</li>
+<li>On an approved case’s page, under <strong>Assign it</strong>, choose the class. The form opens with the case already picked.</li>
+</ul>
+<p>Fill in the form, then choose <strong>Create assignment</strong>.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Box</th><th>What it does</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Canvas assignment (optional)</strong></td><td>Only in a class linked to Canvas. Picks the Canvas assignment its grades go to, and fills in its name and points. See <a href="#canvas">Canvas</a>.</td></tr>
+<tr><td><strong>Title</strong></td><td>What students see, for example “Week 3 history practice”.</td></tr>
+<tr><td><strong>Case</strong></td><td>Only approved cases are offered.</td></tr>
+<tr><td><strong>Due</strong></td><td>A date and time in your own time zone. Optional. A visit that finishes after it is marked <strong>Late</strong>, but late attempts are still allowed.</td></tr>
+<tr><td><strong>Attempts</strong></td><td>How many visits a student may make. Finished visits and one still in progress count. A visit that was abandoned or moved to the trash does not.</td></tr>
+<tr><td><strong>Time limit (minutes)</strong></td><td>Leave empty to use the case’s own limit. On an assignment the limit is enforced. A minute past it the room refuses new turns and orders, the wrap-up stays open 10 more minutes, then the visit ends and is scored as it stands.</td></tr>
+<tr><td><strong>Feedback</strong></td><td><strong>Show right away</strong>, or <strong>After I review it</strong>. See below.</td></tr>
+<tr><td><strong>Points</strong></td><td>What the assignment is worth. Default 100.</td></tr>
+<tr><td><strong>Grade</strong></td><td><strong>Our score</strong>, or <strong>I give it</strong>. See <a href="#grades">Grades</a>.</td></tr>
+<tr><td><strong>Lab results</strong></td><td><strong>Case default</strong>, <strong>With normal ranges</strong>, or <strong>Values only</strong>.</td></tr>
+<tr><td><strong>Test menu</strong></td><td><strong>Case default</strong>, <strong>Show the tests</strong>, or <strong>Search only</strong>.</td></tr>
+<tr><td><strong>Allow return visits</strong></td><td>After a lab or imaging result, students can save, study a report and come back for a follow-up visit. Untick it to keep each assignment to one visit.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Choices left at <strong>Case default</strong> use whatever the case sets.</p>
+<h3 id="feedback-right-away-or-after-you-review"><a class="header" href="#feedback-right-away-or-after-you-review">Feedback: right away or after you review</a></h3>
+<ul>
+<li><strong>Show right away</strong>: the student sees their feedback as soon as it is scored.</li>
+<li><strong>After I review it</strong>: feedback stays hidden until you choose <strong>Release to student</strong> on the visit (see <a href="#reviewing-visits">Reviewing visits</a>). Use this when you want to read visits before students do. The visit shows in <strong>Needs you</strong> on your home page until you release it.</li>
+</ul>
+<h3 id="the-practice-hold"><a class="header" href="#the-practice-hold">The practice hold</a></h3>
+<p>Students cannot practice an assigned case in the practice clinic while the assignment is open to them. This stops practice from replacing the assignment. The case returns to the practice clinic once the due date passes or the student has used all their attempts. An assignment that has not opened holds nothing. The form says so too.</p>
+<h2 id="see-and-change-an-assignment"><a class="header" href="#see-and-change-an-assignment">See and change an assignment</a></h2>
+<p>Open it from the class’s <strong>Assignments</strong> tab. Its page shows its settings in a sentence, then <strong>Grades and visits</strong> and <strong>Class view</strong> tabs.</p>
+<ul>
+<li><strong>Change settings</strong> opens the same form. Save with <strong>Save changes</strong>.</li>
+<li><strong>The case can change only until a student visits.</strong> After that, make a new assignment for the other case.</li>
+<li><strong>Delete assignment</strong> is under <strong>More for this assignment</strong>, at the foot of the page. It asks first. Its grades and extensions go with it. It only works while no student has visited it. After that, change its dates or attempts instead.</li>
+</ul>
+<h2 id="extend-one-student"><a class="header" href="#extend-one-student">Extend one student</a></h2>
+<p>On the assignment’s <strong>Grades and visits</strong> tab, choose <strong>Extend</strong> beside a student. Give a <strong>New due date</strong>, <strong>Extra attempts</strong>, or both, then <strong>Save</strong>. The row then reads, for example, “Extension: due Dec 10, 1 extra attempt”.</p>
+<ul>
+<li>An extension never makes things earlier or fewer. The student’s due date is the later of the two.</li>
+<li>An assignment with no due date has no date to extend, so give extra attempts.</li>
+<li><strong>Change extension</strong> edits it. <strong>Remove extension</strong> gives the student the assignment’s own date and attempts again.</li>
+</ul>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/assignments-extend-computer.png" alt="Giving one student an extension: a new due date and extra attempts."><span class="img-wrapper"><img src="shots/assignments-extend-computer.png" alt="Giving one student an extension: a new due date and extra attempts."></span></label></p>
+<p>An extension also changes when that student’s grade can become final, and when the practice hold lifts for them.</p>
+<h2 id="where-students-and-you-see-it"><a class="header" href="#where-students-and-you-see-it">Where students and you see it</a></h2>
+<p>Students see the assignment with their own due date and attempts left. You see every student’s attempts, score and status on the assignment’s page, and every visit under <strong>Visits</strong>. Then see <a href="#reviewing-visits">Reviewing visits</a> and <a href="#grades">Grades</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="reviewing-visits"><a class="header" href="#reviewing-visits">Reviewing visits</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/reviewing-visits-computer.png" alt="A visit’s review page: the student’s wrap-up and reflection above the report."><span class="img-wrapper"><img src="shots/reviewing-visits-computer.png" alt="A visit’s review page: the student’s wrap-up and reflection above the report."></span></label></p>
+<p>A <strong>visit</strong> is one encounter: a student’s turn with a patient. After it is scored you can read it, change any score you disagree with, and release the feedback.</p>
+<h2 id="find-a-visit"><a class="header" href="#find-a-visit">Find a visit</a></h2>
+<ul>
+<li><strong>Needs you</strong> on your home page lists visits waiting for you.</li>
+<li>A class’s assignment page lists its visits under <strong>Visits</strong>, and each student’s best score in the grades table.</li>
+<li><strong>All visits</strong> (top bar) lists every visit you may see: practice, faculty tests and assigned. Pick an <strong>Assignment</strong> to narrow it. Each row has the <strong>Student</strong>, <strong>Case</strong>, <strong>Started</strong>, <strong>Status</strong> (with a <strong>Late</strong> tag when it finished after the due date), <strong>Score</strong>, and whether it is <strong>Released</strong> or <strong>Needs review</strong>.</li>
+</ul>
+<p>Choose <strong>Review</strong> to open it. You can see visits for the classes you teach (as owner or TA) and your own. Administrators see all.</p>
+<h2 id="what-the-page-shows"><a class="header" href="#what-the-page-shows">What the page shows</a></h2>
+<p>At the top, the student’s name and the case. A line says whether it was “Scored by the AI evaluator” or “by the checklist only (no AI evaluator)”, and “Every change you make is logged.” If the visit ended by itself (time ran out, or it was left open), a note says so.</p>
+<p>Then:</p>
+<ul>
+<li><strong>Student wrap-up</strong>: the one-line <strong>Summary</strong>, the <strong>Differential</strong>, <strong>What the results mean</strong> and the <strong>Plan</strong>, as the student wrote them.</li>
+<li><strong>Student reflection</strong>: the student’s own note, “What will you do differently next time?”, once they have written one. Only faculty who may review the visit and the student see it.</li>
+<li><strong>The report</strong>: a score for each part, with evidence. Every judgment links to the <strong>turns</strong> of the transcript behind it. See <a href="#how-scoring-works">How scoring works</a>.</li>
+<li><strong>Changes by faculty</strong>: every override, below.</li>
+<li>A link to <strong>How is this scored?</strong></li>
+</ul>
+<h2 id="change-a-score"><a class="header" href="#change-a-score">Change a score</a></h2>
+<p>You can change:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Item</th><th>How</th></tr>
+</thead>
+<tbody>
+<tr><td>A checklist item or a needed test</td><td><strong>Mark done</strong> or <strong>Mark missed</strong> beside it.</td></tr>
+<tr><td>A needed drug</td><td><strong>Give full credit</strong> or <strong>Mark missed</strong> beside it.</td></tr>
+<tr><td>A communication or follow-up criterion</td><td>Choose a new score from the list beside it, from “0 / 3” up.</td></tr>
+<tr><td>Clinical reasoning</td><td>Choose a score from the list (0 to 3).</td></tr>
+<tr><td>The treatment plan</td><td>Choose a score from the list (0 to 3).</td></tr>
+</tbody>
+</table>
+</div>
+<p>A short form opens beside the item: <strong>Why change it to …?</strong> Type a reason, then choose <strong>Save change</strong>. A reason is required, and it is saved with the change. <strong>Cancel</strong> leaves the score as it was. The overall score is worked out again at once. Items you have changed show “(adjusted)”.</p>
+<p>History, workup and prescribing are counted by rules, so change the single item if you disagree with it.</p>
+<p><strong>Nothing is overwritten.</strong> Every change is kept in an append-only record: who, when, the old value, the new value, and your reason. It appears under <strong>Changes by faculty</strong>.</p>
+<p>If a student has challenged a score, their reason shows on that item with <strong>Accept</strong> and <strong>Decline</strong>. See <a href="#score-challenges">Score challenges</a>.</p>
+<h2 id="release-the-feedback"><a class="header" href="#release-the-feedback">Release the feedback</a></h2>
+<p>If the assignment is set to <strong>After I review it</strong>, the visit has a <strong>Release to student</strong> button. Choose it when you are ready. The student can then read their feedback, write a reflection and, for 14 days, challenge a score.</p>
+<p>Once released the page shows <strong>Released to student</strong>.</p>
+<p>On an assignment set to <strong>Show right away</strong>, feedback is released as soon as it is scored, and there is nothing to release. You can still change scores later.</p>
+<p>Practice visits and your own test visits are always released at once.</p>
+<p>When the grade is <strong>I give it</strong>, a released visit may still need you to give the grade. See <a href="#grades">Grades</a>.</p>
+<h2 id="a-visit-that-is-not-scored"><a class="header" href="#a-visit-that-is-not-scored">A visit that is not scored</a></h2>
+<p>A visit still in progress, or one that was not scored, shows <strong>Score what’s here</strong> and the <strong>Transcript so far</strong>. Choose it to score from what is there. If the student is still in the room, this <strong>ends their visit</strong>, and the app asks first. Clinical reasoning is not scored then because there is no wrap-up. The page says when scoring is under way (“Scoring now”) and updates itself.</p>
+<h2 id="trash"><a class="header" href="#trash">Trash</a></h2>
+<p><strong>Move to trash</strong> removes a visit from the lists (and from the student’s attempts). Do it for a test run or a visit that went wrong. You can also tick several in a list and choose <strong>Move to trash</strong>. Under <strong>More</strong>, <strong>Move all to trash</strong> moves everything in the list, and asks first.</p>
+<p>Any faculty member can move a visit to the trash. The app asks first. Right after, the list says “Moved 2 visits to the trash.” with <strong>Undo</strong>: choose it to bring them back. (From a visit’s own page, you return to its list, which offers the same <strong>Undo</strong>.)</p>
+<p>Once you leave the page, only an <strong>administrator</strong> can see the trash, restore a visit, or delete it for good. See <a href="#for-administrators">For administrators</a>. If you moved a visit by mistake and the <strong>Undo</strong> is gone, ask an administrator to restore it.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="score-challenges"><a class="header" href="#score-challenges">Score challenges</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/score-challenges-computer.png" alt="A visit’s review page with a student’s challenge on an item, and Accept and Decline buttons."><span class="img-wrapper"><img src="shots/score-challenges-computer.png" alt="A visit’s review page with a student’s challenge on an item, and Accept and Decline buttons."></span></label></p>
+<p>A student who thinks one judgment in their feedback was wrong can ask you to look at it again. This is a <strong>score challenge</strong>. It gives students a fair way to disagree, and it gives you the exact item and their reason.</p>
+<h2 id="what-students-can-challenge-and-when"><a class="header" href="#what-students-can-challenge-and-when">What students can challenge, and when</a></h2>
+<p>A student can challenge only an item that went against them in released feedback:</p>
+<ul>
+<li>a checklist item marked not achieved,</li>
+<li>a needed test or needed drug that was not fully credited,</li>
+<li>a communication or follow-up criterion scored below Strong.</li>
+</ul>
+<p>They cannot challenge clinical reasoning, the treatment plan, penalties, or an item you have already changed.</p>
+<p>The rules:</p>
+<ul>
+<li>Only after their feedback is <strong>released</strong>.</li>
+<li>Only within <strong>14 days</strong> of the release.</li>
+<li><strong>Never</strong> after you have finalized their grade on the assignment. A grade you finalized is your word. The student is told to talk to you.</li>
+<li><strong>One challenge per item.</strong> A challenge needs a reason, up to 1,000 characters.</li>
+</ul>
+<p>Practice visits can be challenged too, within the same 14 days.</p>
+<h2 id="find-them"><a class="header" href="#find-them">Find them</a></h2>
+<ul>
+<li><strong>Needs you</strong> on your home page shows “score challenges waiting” with the student, the case, how many and how long ago. Choose a line to open the visit.</li>
+<li>On the review page, a challenge sits on its own item, showing “Student challenge:” and the student’s reason.</li>
+</ul>
+<h2 id="answer-one"><a class="header" href="#answer-one">Answer one</a></h2>
+<p>Choose <strong>Accept</strong> or <strong>Decline</strong> on the item.</p>
+<p><strong>Accept.</strong> For a checklist item, test or drug, the item is changed to done. For a rubric criterion you choose the <strong>New score</strong>, because students see only a band (Strong, Meets, Needs work) and never the points. Add an optional <strong>Note to the student</strong>, then choose <strong>Accept and change it</strong>. The change is a normal override. It appears under <strong>Changes by faculty</strong> with the reason “Accepted score challenge”, and the overall score is worked out again.</p>
+<p><strong>Decline.</strong> You must write <strong>Why not? The student reads this.</strong> Then choose <strong>Decline</strong>. The score stays as it was.</p>
+<p>Either way, the student sees the answer on their own feedback page: “Accepted” or “Declined”, with your note. After it is answered, the item shows who answered and what they said.</p>
+<p>Think about whether the student’s point is a fault in the case too. If the patient was never able to give the fact, the right fix may be the case, and not only that score. See <a href="#writing-a-patient">Writing a patient</a>.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="grades"><a class="header" href="#grades">Grades</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/grades-assignment-computer.png" alt="An assignment’s grades table: each student’s attempts, our score, grade and status."><span class="img-wrapper"><img src="shots/grades-assignment-computer.png" alt="An assignment’s grades table: each student’s attempts, our score, grade and status."></span></label></p>
+<p>A <strong>grade</strong> is a student’s result on an assignment, worth the assignment’s <strong>Points</strong>. You see grades on each assignment’s page (<strong>Grades and visits</strong>) and on the class’s <strong>Gradebook</strong> tab.</p>
+<h2 id="which-attempt-counts"><a class="header" href="#which-attempt-counts">Which attempt counts</a></h2>
+<p><strong>The best scored attempt counts.</strong> It is the visit with the highest overall score. If two tie, the earlier one counts. Visits in the trash are left out. The grade is that percent of the assignment’s points, to two decimal places, as Canvas shows it.</p>
+<p>So a student can try again, and a bad first visit never hurts them. See <a href="#assignments">Assignments</a> for how many attempts they get.</p>
+<h2 id="statuses"><a class="header" href="#statuses">Statuses</a></h2>
+<p>Each student’s row has a <strong>Status</strong>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Status</th><th>What it means</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Not started</strong></td><td>No attempt yet.</td></tr>
+<tr><td><strong>In progress</strong></td><td>A visit is open and nothing is scored.</td></tr>
+<tr><td><strong>Scoring</strong></td><td>A visit has ended and is being scored.</td></tr>
+<tr><td><strong>Needs your review</strong></td><td>Scored, but not final until you act.</td></tr>
+<tr><td><strong>Best so far</strong></td><td>Scored and released, but the student can still improve it.</td></tr>
+<tr><td><strong>Final</strong></td><td>The grade stands.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="our-score-or-i-give-it"><a class="header" href="#our-score-or-i-give-it">Our score, or I give it</a></h2>
+<p>When you make an assignment you choose <strong>Grade</strong>:</p>
+<p><strong>Our score.</strong> The best attempt’s score <em>is</em> the grade. It is <strong>Best so far</strong> at first. It becomes <strong>Final</strong> once both are true:</p>
+<ol>
+<li>Its feedback has been released to the student (right away, or after you reviewed it), and</li>
+<li>The student can no longer improve it: their due date (with any extension) has passed, or they have used all their attempts.</li>
+</ol>
+<p>An assignment with no due date and attempts left stays <strong>Best so far</strong> until you finalize it.</p>
+<p><strong>I give it.</strong> Nothing is final until you say so. Our score is shown as a suggestion, and each row shows <strong>Needs your review</strong>.</p>
+<p>Either way you can set the grade yourself. A grade you finalized stands, whatever the score does, until you reopen it.</p>
+<h2 id="what-you-can-do-on-a-row"><a class="header" href="#what-you-can-do-on-a-row">What you can do on a row</a></h2>
+<ul>
+<li><strong>Use our score</strong>: finalize this student at the score the app worked out. Shown on a row that <strong>Needs your review</strong>.</li>
+<li><strong>Set grade</strong>, or <strong>Change grade</strong> once it is final: type a <strong>Grade (%)</strong> from 0 to 100 and an optional <strong>Note</strong>. The row then reads “Your grade” and your note.</li>
+<li><strong>Reopen</strong>: only on a grade you set. It follows our score again.</li>
+<li><strong>Use our score for the N waiting</strong>: finalize every row that needs your review at our score, in one go.</li>
+<li><strong>Extend</strong>: give one student more time or attempts. See <a href="#extend-one-student">Assignments</a>.</li>
+</ul>
+<p>The summary line says how many grades are final (“3 of 4 grades are final”).</p>
+<p>After you finalize a grade, the student can no longer <a href="#score-challenges">challenge a score</a> on that assignment.</p>
+<h2 id="the-gradebook"><a class="header" href="#the-gradebook">The gradebook</a></h2>
+<p>The class’s <strong>Gradebook</strong> tab shows a row for each student and a column for each assignment. A final grade shows its points. Any other shows its points so far, if there are any, and its status. Choose an assignment’s name to open its page, where you finalize grades.</p>
+<p><strong>Download for Canvas</strong> holds every final grade, a column per assignment. See <a href="#canvas">Canvas</a>. Grades that are not final are left blank.</p>
+<p>A student who left the class shows only where they made an attempt, marked “left the class”.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="the-class-view"><a class="header" href="#the-class-view">The class view</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/class-view-computer.png" alt="The class view of an assignment: most missed items, who is at risk, and a strip of scores for each section."><span class="img-wrapper"><img src="shots/class-view-computer.png" alt="The class view of an assignment: most missed items, who is at risk, and a strip of scores for each section."></span></label></p>
+<p>The <strong>class view</strong> shows how a whole class did on one assignment, so you can see what to teach again and who needs a nudge. Open an assignment and choose the <strong>Class view</strong> tab. Students at risk also appear on your home page, which links straight here.</p>
+<p>It uses each student’s <strong>best scored attempt</strong>, the same one that counts for the grade. The page starts with “N of M students have a scored attempt”.</p>
+<h2 id="most-missed"><a class="header" href="#most-missed">Most missed</a></h2>
+<p>The items most students did not find, most missed first, with the share who missed each (“Missed by 3 of 4 (75%)”). An item marked <strong>Critical</strong> is listed ahead of others missed equally. It includes only the things the app counts by rule: history checklist items, needed tests and needed drugs. Only items someone missed are listed. Up to 10 are shown.</p>
+<p>Use it to decide what to say in class. If <em>everyone</em> missed an item, check the case too: perhaps the patient never gave the fact.</p>
+<h2 id="at-risk"><a class="header" href="#at-risk">At risk</a></h2>
+<p>A student is <strong>at risk</strong> when either:</p>
+<ul>
+<li>they have <strong>no scored attempt</strong> and their due date has passed (“Past the due date with nothing scored”), or is within 48 hours (“Due within 48 hours with nothing scored”). The date is their own, with any extension; or</li>
+<li>their <strong>best score is under 70</strong> (“Best score under 70”).</li>
+</ul>
+<p>A student with no attempt and no due date to worry about is not at risk, because nothing is late. The list shows the worst first: past due, then due soon, then lowest score.</p>
+<p>On your home page, <strong>Students at risk</strong> only counts assignments that have opened and are not more than 30 days overdue.</p>
+<p>Treat it as a prompt to check in, not a verdict.</p>
+<h2 id="score-strips"><a class="header" href="#score-strips">Score strips</a></h2>
+<p>One strip for each section (<strong>History</strong>, <strong>Workup</strong>, <strong>Prescribing</strong>, <strong>Communication</strong>, <strong>Reasoning</strong>, <strong>Plan</strong>, <strong>Follow-up</strong>) that was scored. Each student is a dot on a line from 0 to 100, with marks at 50 and 70. Hover or focus a dot for the name and score. You see at a glance whether the class is bunched or spread out.</p>
+<h2 id="who-found-what"><a class="header" href="#who-found-what">Who found what</a></h2>
+<p>A grid with a row for each student and a column for each item: ✓ found it, ○ did not, a dash for no scored attempt yet. Critical items have a “!”. Choose a student’s name to open the visit.</p>
+<p>The strips and grid show scores that the rules count. The rubric judgments (communication, reasoning, plan) appear as section scores only.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="how-scoring-works"><a class="header" href="#how-scoring-works">How scoring works</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/how-scoring-computer.png" alt="The in-app page “How is this scored?”, with the draft EPA table for faculty."><span class="img-wrapper"><img src="shots/how-scoring-computer.png" alt="The in-app page “How is this scored?”, with the draft EPA table for faculty."></span></label></p>
+<p>This chapter matches the app’s own page, <strong>How is this scored?</strong>, which students and faculty can both open (from a visit’s review page, and from a student’s feedback). Faculty see one extra section on it, the EPA table below.</p>
+<p>A visit is scored in parts. Some parts are counted by fixed rules, so the same visit always gets the same number. Others are judged by an AI evaluator, which has to point to what the student said. You can read and change any of it.</p>
+<h2 id="parts-counted-by-rules"><a class="header" href="#parts-counted-by-rules">Parts counted by rules</a></h2>
+<p><strong>History.</strong> The checklist is what the patient actually told the student. An item counts when the patient <em>revealed</em> that fact during the visit. If a fact needs rapport and the student did not build it, a milder answer does not count.</p>
+<p>How the app knows what was revealed: the patient model tags the facts it reveals, and a second check reads each reply for facts the patient said but did not tag. The check can only add credit, never remove it.</p>
+<p><strong>Workup.</strong> The case lists the tests a competent student would order. Each one ordered earns credit. The student also gets a <strong>test budget</strong>: the cost of the needed tests plus some room to explore, priced at Medicare rates. Ordering other tests is fine and costs nothing until the total goes over budget. Then points come off in proportion to how far over the student went, up to a cap the author sets.</p>
+<p><strong>Prescribing.</strong> For each needed drug, credit for the drug (half), its dose (about a third) and its route (the rest). A dose that cannot be checked gives its share to the drug. Points come off for a drug the case marks wrong and for a drug the patient is allergic to. Nothing warns the student while they order.</p>
+<h2 id="parts-judged-by-the-ai-evaluator"><a class="header" href="#parts-judged-by-the-ai-evaluator">Parts judged by the AI evaluator</a></h2>
+<ul>
+<li><strong>Communication.</strong> A rubric based on the Calgary-Cambridge guide to the medical interview. Students see each criterion as <strong>Strong</strong>, <strong>Meets</strong> or <strong>Needs work</strong>. You see the numbers.</li>
+<li><strong>Clinical reasoning.</strong> The wrap-up summary and differential, against the case’s expected differential. It is scored 0 to 3.</li>
+<li><strong>Treatment plan.</strong> The plan against the case’s key management points, 0 to 3.</li>
+<li><strong>Explaining results.</strong> Only after a follow-up visit: how well the student explained the results to the patient.</li>
+</ul>
+<p>Every judgment has to cite the transcript turns that support it. A cited turn that does not exist is thrown away.</p>
+<h2 id="putting-it-together"><a class="header" href="#putting-it-together">Putting it together</a></h2>
+<p>Each case sets what every section is worth. By default: history 30, communication 20, workup 15, reasoning 10, plan 10, follow-up 10, and prescribing 0 unless the author gives it a share. They are shares of 100 and can be changed in step 5 of the case editor.</p>
+<p><strong>The overall score is the weighted average of the parts that could be scored.</strong> If a part cannot be scored (no wrap-up, no evaluator answer, no needed tests listed, no follow-up visit), it is dropped and the weights of the others are rescaled. Nothing is guessed, and a missing part is never counted as a zero.</p>
+<p>A visit you scored with <strong>Score what’s here</strong> before the student gave a wrap-up has no clinical reasoning score, for the same reason.</p>
+<h2 id="your-changes"><a class="header" href="#your-changes">Your changes</a></h2>
+<p>You can change a checklist item, a test or drug credit, a communication or follow-up criterion, the clinical reasoning score, or the plan score. Each change needs a reason. The overall score is worked out again, and each change is kept on the record with who made it, when and why. See <a href="#reviewing-visits">Reviewing visits</a>.</p>
+<h2 id="what-the-ai-sees"><a class="header" href="#what-the-ai-sees">What the AI sees</a></h2>
+<p>The patient and the evaluator are large language models run under the university’s license. The transcript text goes to them. Audio does not: voices are turned into text on the university’s own machines and then discarded. See <a href="#privacy-what-is-kept">Privacy</a>.</p>
+<h2 id="how-the-report-lines-up-with-the-aamc-core-epas-draft"><a class="header" href="#how-the-report-lines-up-with-the-aamc-core-epas-draft">How the report lines up with the AAMC Core EPAs (draft)</a></h2>
+<p>The app’s page shows faculty a table that connects each part of the report to an AAMC Core Entrustable Professional Activity. <strong>It is a draft awaiting School of Medicine faculty review. Treat it as a starting point, not as validated.</strong></p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Report section</th><th>What is scored</th><th>Core EPA</th><th>Fit</th></tr>
+</thead>
+<tbody>
+<tr><td>History</td><td>Questions asked and the patient’s facts that came out</td><td>EPA 1: Gather a history and perform a physical examination</td><td>Direct</td></tr>
+<tr><td>Communication</td><td>Calgary-Cambridge based rubric over the whole interview</td><td>EPA 1</td><td>Partial, closest fit</td></tr>
+<tr><td>Reasoning</td><td>Summary and differential in the wrap-up</td><td>EPA 2: Prioritize a differential diagnosis following a clinical encounter</td><td>Direct</td></tr>
+<tr><td>Workup</td><td>Tests ordered against the needed ones and the budget</td><td>EPA 3: Recommend and interpret common diagnostic and screening tests</td><td>Direct</td></tr>
+<tr><td>Follow-up</td><td>Explaining results at a follow-up visit</td><td>EPA 3</td><td>Partial, closest fit</td></tr>
+<tr><td>Prescribing</td><td>Needed drugs, dose, route and allergies</td><td>EPA 4: Enter and discuss orders and prescriptions</td><td>Direct</td></tr>
+<tr><td>Plan</td><td>The treatment plan against key management points</td><td>EPA 4</td><td>Partial, closest fit</td></tr>
+</tbody>
+</table>
+</div>
+<p>A visit is a spoken interview with orders and a short wrap-up, so it gives no evidence for EPAs 5 to 13. The app does not stretch the table to cover them.</p>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="for-teaching-assistants"><a class="header" href="#for-teaching-assistants">For teaching assistants</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/for-tas-staff-computer.png" alt="A class’s Teaching staff tab, listing the owner and the TAs."><span class="img-wrapper"><img src="shots/for-tas-staff-computer.png" alt="A class’s Teaching staff tab, listing the owner and the TAs."></span></label></p>
+<p>A <strong>TA</strong> (teaching assistant) is a faculty member the class’s owner added to help teach one class. TAs run the day-to-day work of a class. The owner keeps the keys.</p>
+<h2 id="how-you-become-a-ta"><a class="header" href="#how-you-become-a-ta">How you become a TA</a></h2>
+<p>The class’s owner opens the class, then <strong>Teaching staff</strong>, types your email and chooses <strong>Add TA</strong>. You need a faculty account (or an administrator one), because TAs use the faculty pages. A student account cannot be a TA. Ask an administrator to change your role first.</p>
+<p>After that, the class appears in your <strong>Classes</strong> list marked “TA for” the owner’s name. On its page it says “You are a TA: you can see its students’ visits and make assignments.”</p>
+<h2 id="what-you-can-do"><a class="header" href="#what-you-can-do">What you can do</a></h2>
+<p>In a class you are a TA for:</p>
+<ul>
+<li>See the class, its students, assignments, grades and class view.</li>
+<li><strong>Make, change and delete assignments</strong> (see <a href="#assignments">Assignments</a>). A case can be changed, and an assignment deleted, only while no student has visited.</li>
+<li><strong>Give a student an extension.</strong></li>
+<li><strong>Read and review any student’s visits</strong>, change a score, release feedback, and answer score challenges (see <a href="#reviewing-visits">Reviewing visits</a> and <a href="#score-challenges">Score challenges</a>).</li>
+<li><strong>Finalize grades</strong>, set or reopen one, and download the grades for Canvas (see <a href="#grades">Grades</a>).</li>
+<li><strong>Add a student by hand</strong> and <strong>remove</strong> one.</li>
+<li><strong>Move visits to the trash.</strong></li>
+<li>Link an assignment to a Canvas assignment, if the class is already linked to a course and you have connected your own Canvas account.</li>
+</ul>
+<p>You see <strong>Needs you</strong> items for your class on your home page.</p>
+<p>You also have everything any faculty member has: the case library, writing and trying cases, signing off, and comments. The case library is not scoped to classes.</p>
+<h2 id="what-you-cannot-do"><a class="header" href="#what-you-cannot-do">What you cannot do</a></h2>
+<p>Only the <strong>owner</strong> (or an administrator) can:</p>
+<ul>
+<li><strong>Upload a class list.</strong></li>
+<li><strong>Link the class to a Canvas course</strong>, unlink it, or update its class list from Canvas.</li>
+<li><strong>Add or remove TAs.</strong></li>
+</ul>
+<p>Only an <strong>administrator</strong> can give a class a new owner, restore a visit from the trash (beyond the <strong>Undo</strong> you get right after moving it), or see classes you do not teach.</p>
+<p>If a button is missing, it is probably one of these. Ask the owner.</p>
+<h2 id="good-practice"><a class="header" href="#good-practice">Good practice</a></h2>
+<ul>
+<li>Tell the owner before you finalize grades for a whole class.</li>
+<li>Write a reason when you change a score. It is kept on the record, with your name.</li>
+<li>Release feedback only after you have read the visit, when the assignment says <strong>After I review it</strong>.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="for-administrators"><a class="header" href="#for-administrators">For administrators</a></h1>
+<p>An <strong>administrator</strong> runs the site: accounts, models, the trash and incoming feedback. Administrators also have every faculty ability, on every class. This chapter covers what is yours alone.</p>
+<p>In the top bar you see <strong>Users</strong>, <strong>Models</strong> and <strong>User feedback</strong>, besides the faculty links.</p>
+<h2 id="users"><a class="header" href="#users">Users</a></h2>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/for-admins-users-computer.png" alt="The Users page: add one person, import a roster, and the list of accounts."><span class="img-wrapper"><img src="shots/for-admins-users-computer.png" alt="The Users page: add one person, import a roster, and the list of accounts."></span></label></p>
+<p>Pilot accounts are made here. When BYU sign-in is connected, accounts will be made on first sign-in instead.</p>
+<h3 id="add-one-person"><a class="header" href="#add-one-person">Add one person</a></h3>
+<p>Under <strong>Add one person</strong> fill in <strong>Name</strong>, <strong>Email</strong>, <strong>Role</strong> (<strong>Student</strong>, <strong>Faculty</strong> or <strong>Admin</strong>), an optional <strong>NetID</strong>, and a <strong>Temporary password</strong> of at least 8 characters, then <strong>Add user</strong>. Give them the temporary password. They choose their own the first time they sign in, and the app holds them on <strong>My account</strong> until they do.</p>
+<p>A TA needs the <strong>Faculty</strong> role. See <a href="#for-teaching-assistants">For teaching assistants</a>.</p>
+<h3 id="import-a-roster"><a class="header" href="#import-a-roster">Import a roster</a></h3>
+<p>Under <strong>Import a roster</strong>, paste a CSV with a header row: <code>email,display_name,role,password</code>, and optionally <code>netid</code>. Existing emails are skipped, and the page says how many were created, how many skipped, and which lines had problems. Choose a class under <strong>Also add to class</strong> to add them to it as they are made. New accounts also join any class whose class list already names them. See <a href="#classes-and-students">Classes and students</a>.</p>
+<h3 id="find-edit-deactivate"><a class="header" href="#find-edit-deactivate">Find, edit, deactivate</a></h3>
+<p><strong>Find a person</strong> searches name, email or NetID. The list shows each person’s role and <strong>Last sign-in</strong>.</p>
+<ul>
+<li><strong>Edit</strong> changes the name, email, NetID or role. Type a <strong>New password</strong> to reset it. Give the person the new password. They must choose their own again at their next sign-in.</li>
+<li><strong>Deactivate</strong> stops someone signing in. <strong>Reactivate</strong> brings them back. Their visits and grades stay.</li>
+</ul>
+<h2 id="models"><a class="header" href="#models">Models</a></h2>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/for-admins-models-computer.png" alt="The Models page: model source, model for each job, usage and response time."><span class="img-wrapper"><img src="shots/for-admins-models-computer.png" alt="The Models page: model source, model for each job, usage and response time."></span></label></p>
+<p><strong>Models</strong> says which AI model does each job: plays the patient, scores the encounter, builds patients in the case editor, the case editor’s chat, the study report’s summary, and checks what the patient revealed.</p>
+<ul>
+<li><strong>Model source</strong>: choose where the models come from and <strong>Switch to</strong> it. A source marked <strong>Not available</strong> is missing a key or setting, and the page says what. It applies from the next patient turn or evaluation, including visits already in progress.</li>
+<li><strong>Model for each job</strong>: for that source, pick among the models that were tested for each job. The change applies from the next call and is remembered.</li>
+<li><strong>Routing now</strong> shows what is configured, the fallback, and what is serving at this moment.</li>
+<li><strong>Usage, last 30 days</strong> and <strong>Response time, last 7 days</strong> show calls, tokens, and how long a student waits.</li>
+<li><strong>Speech</strong> says whether speech recognition and voices are answering.</li>
+<li><strong>Patient faces</strong> has one switch: <strong>Show the patient’s mood on their face</strong>. Off, every face stays neutral for everyone. Mood is still recorded.</li>
+</ul>
+<p>If an environment setting forces one provider, the page says that the choice has no effect until it is removed.</p>
+<p>Audio retention shows as “off (transcripts only)” in the pilot. Do not turn it on without a decision (see <a href="#privacy-what-is-kept">Privacy</a>).</p>
+<h2 id="trash-1"><a class="header" href="#trash-1">Trash</a></h2>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/for-admins-trash-computer.png" alt="The Trash page: visits faculty moved out of All visits, with Restore and Delete for good."><span class="img-wrapper"><img src="shots/for-admins-trash-computer.png" alt="The Trash page: visits faculty moved out of All visits, with Restore and Delete for good."></span></label></p>
+<p>When faculty choose <strong>Move to trash</strong>, visits land here. They can <strong>Undo</strong> their own move right after; after that, only you can bring a visit back. Only you see this page. Tick some, then:</p>
+<ul>
+<li><strong>Restore</strong> puts them back in the visit lists. They count as attempts again.</li>
+<li><strong>Delete for good</strong> or <strong>Empty trash</strong> removes them permanently. You are asked first, and it cannot be undone. It also deletes the student’s pad notes for that visit.</li>
+</ul>
+<p><strong>View</strong> opens a trashed visit. On <strong>All visits</strong>, a <strong>Trash</strong> link (administrators only) also brings you here.</p>
+<h2 id="user-feedback"><a class="header" href="#user-feedback">User feedback</a></h2>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/for-admins-feedback-computer.png" alt="The Feedback and wishlist inbox."><span class="img-wrapper"><img src="shots/for-admins-feedback-computer.png" alt="The Feedback and wishlist inbox."></span></label></p>
+<p><strong>User feedback</strong> lists what students and faculty sent with the <strong>Feedback</strong> and <strong>Wishlist</strong> buttons, newest first, with who sent it, the page or visit they were on, and a <strong>Status</strong> you set: <strong>New</strong>, <strong>Planned</strong>, <strong>Done</strong> or <strong>Dismissed</strong>. Filter by <strong>Kind</strong> and <strong>Status</strong>. It opens on <strong>New</strong>.</p>
+<h2 id="admin-only-abilities-elsewhere"><a class="header" href="#admin-only-abilities-elsewhere">Admin-only abilities elsewhere</a></h2>
+<ul>
+<li><strong>Approve without a sign-off.</strong> In a case’s Review panel. It approves a version with no faculty check, and the record says so. Use it for demos. See <a href="#signing-off">Signing off</a>.</li>
+<li><strong>See and manage every class</strong>, and <strong>Make owner</strong> to give a class a new owner (the old one stays as a TA).</li>
+<li><strong>See every visit</strong>, including those in the trash.</li>
+</ul>
+<div style="break-before: page; page-break-before: always;"></div>
+<h1 id="privacy-what-is-kept"><a class="header" href="#privacy-what-is-kept">Privacy: what is kept</a></h1>
+<p>This is a plain summary of the app’s privacy page for planning with the School of Medicine and BYU’s privacy and IT offices. It is not legal advice. The full page is <code>docs/privacy.md</code> in the app’s repository.</p>
+<h2 id="the-short-version"><a class="header" href="#the-short-version">The short version</a></h2>
+<ul>
+<li><strong>Transcripts are kept. Voice recordings are not.</strong> What a student says is turned into text and the audio is discarded. The same goes for what faculty dictate to the case editor. Only the words are kept.</li>
+<li><strong>Scores, comments and your changes are kept</strong> as a record: who changed what, when and why.</li>
+<li><strong>The patient’s voice and face are generated on demand</strong> and not kept. The video faces run on BYU’s own machines.</li>
+<li><strong>No real patient information goes into a case.</strong> Cases are invented, and case images must be de-identified.</li>
+</ul>
+<h2 id="what-is-stored"><a class="header" href="#what-is-stored">What is stored</a></h2>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>What</th><th>Who can see it</th></tr>
+</thead>
+<tbody>
+<tr><td>Name, email, role, BYU NetID and BYU ID (the BYU ID is only used to match class lists, and never sent to a browser)</td><td>Faculty and administrators for their students</td></tr>
+<tr><td>Transcripts, actions in the room, and the wrap-up</td><td>The student, faculty who may review the visit, administrators</td></tr>
+<tr><td>Scores and the evaluator’s comments, and every change faculty made</td><td>The student sees released feedback. Faculty who may review the visit and administrators see all of it.</td></tr>
+<tr><td>A student’s <strong>reflection</strong> after feedback, up to 2,000 characters</td><td>The student, and faculty who may review the visit. It is also shown back to the student at the door of their next attempt. No other student sees it.</td></tr>
+<tr><td>A student’s <strong>score challenges</strong>: item, reason and your answer</td><td>The student, and faculty who may review the visit</td></tr>
+<tr><td>How the student spoke (pace, pauses, interruptions)</td><td>Hidden from students. Kept with the transcript.</td></tr>
+<tr><td>The student’s <strong>pad</strong> (their own notes and working differential)</td><td>Only that student. Not faculty and not administrators. It is in no report. It is deleted with the visit when the trash is emptied.</td></tr>
+<tr><td>Class lists you upload or take from Canvas (name, NetID or email, SIS user ID, Canvas user ID; no grades), with dropped students marked dropped</td><td>That class’s staff and administrators. There is no way to delete a class yet.</td></tr>
+<tr><td>Grades you finalized (percent, note, who, when)</td><td>That class’s staff and administrators</td></tr>
+<tr><td>Who teaches each class</td><td>Staff and administrators</td></tr>
+<tr><td>Your <strong>Canvas token</strong>, encrypted with a key kept outside the database</td><td>Nobody. It is never sent to a browser or logged. It is kept until you disconnect.</td></tr>
+<tr><td>What was sent to Canvas, and why a send failed</td><td>The app, to tell whether someone changed a grade by hand</td></tr>
+<tr><td>Faculty’s unfinished <strong>case drafts</strong>, with the AI chat (your typed or dictated words, as text, and the assistant’s replies)</td><td>Only their author, until finished or discarded</td></tr>
+<tr><td>Case <strong>sign-offs</strong> and <strong>comments</strong></td><td>Faculty and administrators only</td></tr>
+<tr><td><strong>Feedback</strong> and <strong>Wishlist</strong> notes</td><td>Administrators</td></tr>
+<tr><td>Turn timings (no content)</td><td>Administrators</td></tr>
+<tr><td><strong>Backups</strong> of everything above</td><td>The people who run the site. 30 nightly and 12 monthly copies on the clinic site.</td></tr>
+</tbody>
+</table>
+</div>
+<h2 id="who-sees-which-visits"><a class="header" href="#who-sees-which-visits">Who sees which visits</a></h2>
+<p>Transcripts and scores tied to a student are education records, so FERPA applies.</p>
+<ul>
+<li><strong>A student</strong> sees only their own visits.</li>
+<li><strong>A professor</strong> sees the visits of the classes they own or are a TA in, and their own. An assigned visit belongs to its assignment’s class. A practice visit belongs to every class its student is in.</li>
+<li><strong>An administrator</strong> sees all.</li>
+<li>A class list is also an education record. Only that class’s staff and administrators see it.</li>
+</ul>
+<h2 id="the-ai-models"><a class="header" href="#the-ai-models">The AI models</a></h2>
+<p>When the patient, the evaluator, the summarizer or the case assistant runs on an outside provider (OpenAI by default, under BYU’s site license, or Claude), the <strong>transcript text</strong> is sent to that provider. The check that decides which facts the patient revealed is sent one turn at a time, with the case’s facts and nothing about who the student is. The case assistant is sent what you typed and the case.</p>
+<p>Speech recognition, the patient’s voice and the video faces all run on the university’s own machines, so audio and video stay on our servers. Before students use the app widely, confirm that the School is comfortable with the provider’s terms. The site can also route those jobs to a locally hosted model.</p>
+<h2 id="canvas-1"><a class="header" href="#canvas-1">Canvas</a></h2>
+<p>A site connects to Canvas only when its server has a key, and then only with the token each professor gives it, for the courses they teach. The app reads the courses you teach, the students in a linked course, the course’s assignments, and one grade just before writing it. The only thing it ever writes to Canvas is a final grade. Nothing from Canvas goes to the AI models. See <a href="#canvas">Canvas</a>.</p>
+<h2 id="case-images"><a class="header" href="#case-images">Case images</a></h2>
+<p>Images must be de-identified teaching images (for example from Radiopaedia or MedPix, within their license). On upload you confirm there is no patient information, including text in the pixels, and record the source and license. Only JPEG, PNG and WebP are accepted. Students can see an image only after ordering that test in their own visit.</p>
+<h2 id="sign-in-1"><a class="header" href="#sign-in-1">Sign-in</a></h2>
+<p>The pilot uses local accounts. BYU single sign-on is planned.</p>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+        <script>
+        window.addEventListener('load', function() {
+            window.setTimeout(window.print, 100);
+        });
+        </script>
+
+
+    </div>
+    </body>
+</html>

@@ -1,231 +1,32 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Virtual Patient Clinic: faculty guide</title>
-<meta name="description" content="A one-page guide to the BYU School of Medicine Virtual Patient pilot: what a student encounter looks like, and what faculty can do.">
-<style>
-  :root {
-    --navy: #002e5d;
-    --ink: #1c2430;
-    --muted: #5a6573;
-    --ground: #f5f7f6;
-    --card: #ffffff;
-    --sage: #dfe8e3;
-    --line: #d9dee3;
-    --amber-bg: #fbefe1;
-    --amber: #a85a00;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0; background: var(--ground); color: var(--ink);
-    font: 17px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  }
-  header { background: var(--navy); color: #fff; padding: 2.2rem 1rem 2rem; }
-  header .wrap, main { max-width: 980px; margin: 0 auto; }
-  header .wrap { padding: 0 1rem; }
-  h1, h2, h3 { font-family: Georgia, "Iowan Old Style", "Times New Roman", serif; font-weight: 600; line-height: 1.2; }
-  h1 { margin: 0 0 .4rem; font-size: 2.1rem; }
-  header p { margin: .2rem 0; color: #dbe4ee; max-width: 46rem; }
-  main { padding: 1.5rem 1rem 3rem; }
-  h2 { font-size: 1.55rem; margin: 2.6rem 0 .8rem; padding-bottom: .4rem; border-bottom: 1px solid var(--line); }
-  h3 { font-size: 1.2rem; margin: 0 0 .35rem; }
-  a { color: var(--navy); }
-  .start { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 1.1rem 1.3rem; }
-  .start ul { margin: .3rem 0 0; padding-left: 1.2rem; }
-  .start li { margin: .25rem 0; }
-  .url { font-weight: 600; word-break: break-all; }
-  .step { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.4rem; align-items: start; margin: 1.8rem 0; }
-  .step .num { display: inline-block; min-width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--navy); color: #fff;
-               text-align: center; font: 600 .95rem/1.8rem system-ui, sans-serif; margin-right: .45rem; }
-  .step p { margin: .35rem 0; color: var(--ink); }
-  .step .tip { color: var(--muted); font-size: .95rem; }
-  figure { margin: 0; }
-  figure a { display: block; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--card);
-             box-shadow: 0 1px 3px rgba(0, 0, 0, .06); }
-  figure img { display: block; width: 100%; height: auto; }
-  figure.narrow { max-width: 340px; }
-  .note { background: var(--amber-bg); border-radius: 10px; padding: .9rem 1.1rem; margin: 1rem 0; }
-  .note strong { color: var(--amber); }
-  .demo ol { padding-left: 1.3rem; }
-  .demo li { margin: .35rem 0; }
-  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 1.4rem; }
-  .cols ul { margin: .3rem 0; padding-left: 1.2rem; }
-  footer { color: var(--muted); font-size: .9rem; border-top: 1px solid var(--line); margin-top: 3rem; padding-top: 1rem; }
-  @media (max-width: 760px) {
-    body { font-size: 16px; }
-    h1 { font-size: 1.7rem; }
-    .step, .cols { grid-template-columns: 1fr; }
-    figure.narrow { max-width: 100%; }
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The faculty guide has moved</title>
+  <meta name="color-scheme" content="light dark">
+  <meta http-equiv="refresh" content="0; url=faculty/">
+  <link rel="canonical" href="https://quinnsnell.github.io/virtual-patient-clinic/faculty/">
+  <meta name="robots" content="noindex">
+  <style>
+    /* The app's tokens (frontend/src/styles.css), light and dark. */
+    :root { --navy: #002e5d; --ink: #1b2430; --ink-soft: #4a5666; --paper: #f6f8f7; --surface: #fff; --rule: #d5dcd8; --on-accent: #fff; --link: #1d4b7a; color-scheme: light dark; }
+    @media (prefers-color-scheme: dark) { :root { --navy: #8fb4dd; --ink: #e6ebf0; --ink-soft: #a8b3bf; --paper: #12171d; --surface: #1a2028; --rule: #2e3742; --on-accent: #0d1620; --link: #a9c6e6; } }
+    body { margin: 0; min-height: 100vh; display: grid; place-items: center; padding: 1rem; background: var(--paper); color: var(--ink); font: 1.0625rem/1.6 "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif; }
+    main { max-width: 34rem; background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 2rem; }
+    h1 { font-family: "Source Serif 4", Georgia, serif; font-size: 2rem; line-height: 1.15; color: var(--navy); margin: 0 0 0.5em; }
+    p { margin: 0 0 1rem; }
+    a { color: var(--link); }
+    a.button { display: inline-block; background: var(--navy); color: var(--on-accent); text-decoration: none; font-weight: 600; padding: 0.8rem 1.4rem; border-radius: 8px; min-height: 44px; }
+    .soft { color: var(--ink-soft); font-size: 0.95rem; margin: 1rem 0 0; }
+  </style>
 </head>
 <body>
-<header>
-  <div class="wrap">
-    <h1>Virtual Patient Clinic: faculty guide</h1>
-    <p>An interactive patient simulator for medical students. Students interview a realistic AI patient, by voice, then they can order examinations and tests, and present their thinking and receive feedback based on what they said and did. Faculty write the cases, assign them, and review and adjust the scores.</p>
-    <p>Pilot version 0.5.6, November 2026.</p>
-  </div>
-</header>
-<main>
-
-<div class="start">
-  <h3>Before you start</h3>
-  <ul>
-    <li>Open <a class="url" href="https://virtual-patient-clinic.ml-capstone.cs.byu.edu">virtual-patient-clinic.ml-capstone.cs.byu.edu</a> in Chrome or Edge on a laptop.
-      <ul>
-        <li>For an account, email <a href="mailto:snell@cs.byu.edu?subject=Virtual%20Patient%20Clinic%20account">Quinn Snell (snell@cs.byu.edu)</a>.</li>
-      </ul>
-    </li>
-    <li>Connect to the BYU VPN or the campus network first; the site isn't reachable from elsewhere yet.</li>
-    <li>Use a headset if you can. Talking works with the laptop's microphone too: hold the space bar while you speak.</li>
-    <li>The cases are draft clinical content awaiting School of Medicine review, and the video faces are generated: no real person, and also awaiting review.</li>
-  </ul>
-</div>
-
-<h2>A student encounter</h2>
-
-<div class="step">
-  <div>
-    <h3><span class="num">1</span>Pick a patient</h3>
-    <p>The clinic lists any patients a course has assigned, and a practice clinic that's open anytime and not graded.</p>
-  </div>
-  <figure><a href="images/clinic.jpg"><img src="images/clinic.jpg" alt="The student clinic page: a schedule, and a practice clinic listing Daniel Reyes, 58, chest discomfort, and Linda Hale, 46, stomach pain, each with a See patient button." loading="lazy"></a></figure>
-</div>
-
-<div class="step">
-  <div>
-    <h3><span class="num">2</span>Read the door chart</h3>
-    <p>Reason for visit, setting, triage vitals and the time allowed, as on a real clinic door. Students can test their microphone, then enter the room; the clock starts then.</p>
-  </div>
-  <figure><a href="images/door.jpg"><img src="images/door.jpg" alt="Linda Hale's door chart: 46-year-old female, stomach pain, internal medicine clinic, triage vitals, 15 minutes, with an Enter the room button." loading="lazy"></a></figure>
-</div>
-
-<div class="step">
-  <div>
-    <h3><span class="num">3</span>Interview the patient</h3>
-    <p>Students speak (hold the space bar, or hands-free with a headset) or type. The patient answers in her own voice about two seconds later, and her words appear in the transcript beside her. Her face moves with her words and shows how she feels: worried, tearful, irritated, relieved. Feelings come and go gradually, as on a real face: she gets upset quickly and calms down more slowly.</p>
-    <p>She shares what the case allows, when it's asked well. Some details come only if the student builds rapport. She also reacts to how the student talks: rushed questions and interruptions make her shorter and more guarded.</p>
-    <p class="tip">Faculty choose each case's patient: a photoreal video face, an animated 3D one, or a portrait.</p>
-  </div>
-  <figure><a href="images/talking.jpg"><img src="images/talking.jpg" alt="The exam room: Linda Hale's video face mid-sentence, labelled Linda is speaking, and the live transcript of the interview on the right." loading="lazy"></a></figure>
-</div>
-
-<div class="step">
-  <div>
-    <h3><span class="num">4</span>Examine and order tests</h3>
-    <p>The same menu of about 80 exams, labs and imaging studies, with a search box, appears for every case, so it never hints at the diagnosis. Results appear in the transcript; ordering imaging can show the case's image.</p>
-  </div>
-  <figure><a href="images/orders.jpg"><img src="images/orders.jpg" alt="The Exam and orders tab: a search box, then vitals, physical exam by system, and labs grouped by type, such as hematology and chemistry, beside the patient\'s video face." loading="lazy"></a></figure>
-</div>
-
-<div class="step">
-  <div>
-    <h3><span class="num">5</span>Study the results and come back</h3>
-    <p>Once a lab or imaging result is back, students can choose <strong>Save and study results</strong>. They leave the room with a report of what they've heard and found so far: a summary, each result, and the whole conversation. The clock stops while they're out.</p>
-    <p>When they're ready, they start a follow-up visit, tell the patient what the results mean, and answer the patient's questions. How well they explain it gets its own score.</p>
-    <p class="tip">Faculty can turn this off for an assignment.</p>
-  </div>
-  <figure><a href="images/study-report.jpg"><img src="images/study-report.jpg" alt="The study report: a summary of the visit so far, the abdomen exam and CBC results with H and L flags, and buttons to start a follow-up visit, wrap up or print." loading="lazy"></a></figure>
-</div>
-
-<div class="step">
-  <div>
-    <h3><span class="num">6</span>Present the patient</h3>
-    <p>After ending the encounter, students give a one-line summary, a ranked differential, what the results mean and a treatment plan, as they would to an attending.</p>
-  </div>
-  <figure><a href="images/wrap-up.jpg"><img src="images/wrap-up.jpg" alt="The wrap-up form: a one-line summary, a differential of peptic ulcer disease and others, what the results mean, and a treatment plan." loading="lazy"></a></figure>
-</div>
-
-<div class="step">
-  <div>
-    <h3><span class="num">7</span>Read the feedback</h3>
-    <p>A score for the history, the workup (the tests that were needed, and the cost against a budget), communication (based on the Calgary-Cambridge guide), clinical reasoning and the treatment plan, plus the follow-up visit when there is one. Each case sets what every section is worth. Critical items that were missed are flagged, and the student gets three concrete things to work on.</p>
-    <p>Every checklist item links to the turns in the transcript where it happened, so students and faculty can see the evidence.</p>
-    <p class="tip">For assigned encounters, faculty can hold feedback until they've reviewed it.</p>
-  </div>
-  <figure><a href="images/feedback.jpg"><img src="images/feedback.jpg" alt="The feedback page: 48 out of 100 with scores for history, workup, communication, reasoning and plan, critical items missed, what to work on, teaching points and the transcript." loading="lazy"></a></figure>
-</div>
-
-<h2>What faculty do</h2>
-
-<div class="step">
-  <div>
-    <h3><span class="num">8</span>Write and tune cases</h3>
-    <p class="tip">New: an AI assistant at the top of the editor.</p>
-    <p>Each case defines the patient (history, personality, what they'll reveal and when), the findings, and how it's graded. Choose <strong>New patient</strong>. At the top of the editor, tell the AI assistant about the patient in a paragraph, typed or dictated, the way you'd dictate a note. It asks a few questions at a time, like a colleague taking a history, and says when it has enough. Choose <strong>Build the patient</strong> and it fills in the six steps below for you to check, with an Undo. Change it later the same way (<strong>Update the patient</strong>), or edit any of the six steps yourself, in any order.</p>
-    <p>If you dictate, the assistant reads its replies aloud, and everything said is in the chat as text. Your recording isn't kept; only the words are.</p>
-    <p>Your work saves itself as you type, so you can stop and carry on from any computer. Each step shows what's left, and a box says what students would find if you saved now.</p>
-    <p>A patient you save stays a draft until a faculty member signs off on it (step 9). Step 2 also sets the patient's voice and face, with a preview.</p>
-    <p>Some settings are ready for features still being built: allergies and prescribing, other people in the room (such as a parent), results that come back at a later visit, and extra test packs. You can fill them in now; the editor marks them <em>Not used by students yet</em>, and they start working when each feature arrives.</p>
-  </div>
-  <figure><a href="images/case-editor.jpg"><img src="images/case-editor.jpg" alt="The case editor on the Grading step: six numbered steps down the side with ticks on the finished ones and 3/5 on Grading, a box saying what would happen if you saved now, the section percentages, and a Checks panel explaining what's still empty." loading="lazy"></a></figure>
-</div>
-
-<div class="step">
-  <div>
-    <p>The patient's face, in step 2: pick one, set a backup, and see it speak.</p>
-  </div>
-  <figure class="narrow"><a href="images/avatar-panel.jpg"><img src="images/avatar-panel.jpg" alt="The case editor's Avatar panel: Woman, 40s (video, synthetic; draft) chosen, a fallback avatar setting, and a live preview of Linda's face." loading="lazy"></a></figure>
-</div>
-
-<div class="step">
-  <div>
-    <h3><span class="num">9</span>Sign off and comment</h3>
-    <p>Students see a case only after a faculty member signs off on it. In the case's <strong>Review</strong> panel, tick that you've checked this version for clinical accuracy, add a note if you like, and choose <strong>Sign off and approve</strong>. You can sign off on a case you wrote. The case list and the editor's last step, now called Sign-off, then show who signed off and when. Saving a new version needs a new sign-off.</p>
-    <p>Colleagues can leave <strong>comments</strong> on the whole case, a step, or one field, in the panel under Review. Click a comment to jump to what it's about; reply, and resolve it when it's handled. The case list counts open comments and can show only the cases that still need a sign-off.</p>
-  </div>
-  <figure class="narrow"><a href="images/sign-off.jpg"><img src="images/sign-off.jpg" alt="The Review panel for a draft case: a tick box saying I have checked this version of the case for clinical accuracy, an optional note, and a Sign off and approve version 1 button; below it, the Comments panel with a box to add a comment about Step 1." loading="lazy"></a><figcaption class="tip">Admins also see <em>Approve without a sign-off</em>, for demos.</figcaption></figure>
-</div>
-
-<div class="step">
-  <div>
-    <h3><span class="num">10</span>Review encounters</h3>
-    <p>Results lists every encounter. A review shows the student's wrap-up, the scores and the full transcript. Faculty can override any score (every change is logged) and release the feedback to the student.</p>
-  </div>
-  <figure><a href="images/review.jpg"><img src="images/review.jpg" alt="A faculty review of an encounter: the student\'s wrap-up, the 48 out of 100 score breakdown, critical items missed, and the transcript." loading="lazy"></a></figure>
-</div>
-
-<h2>Try it in ten minutes</h2>
-<div class="demo">
-  <ol>
-    <li>Sign in, open the practice clinic, and see <strong>Linda Hale</strong> (stomach pain) or <strong>Daniel Reyes</strong> (chest discomfort).</li>
-    <li>Introduce yourself and take a history out loud. Ask about the pain, then about medicines, alcohol and stress. Notice what she volunteers and what she only tells you when asked well.</li>
-    <li>Try interrupting her, or firing off quick questions, and see how she responds.</li>
-    <li>Examine the abdomen and order a test or two from <em>Exam &amp; orders</em>.</li>
-    <li>End the encounter, give your summary and differential, and read the feedback. Click a checklist item's turns to see the evidence.</li>
-  </ol>
-  <p>The <strong>Feedback</strong> and <strong>Wishlist</strong> buttons at the top of every page go straight to the team. We'd love to hear what you'd change.</p>
-</div>
-
-<div class="cols">
-  <div>
-    <h2>Good to know</h2>
-    <ul>
-      <li>Transcripts are kept; recordings of students' voices are not.</li>
-      <li>The video faces run on BYU's own GPUs, so the patient's voice stays on our servers.</li>
-      <li>The patient's face shows her mood as the conversation goes. If that's distracting, an administrator can turn it off for the whole site, and every face stays neutral.</li>
-      <li>The patient, the feedback and the case assistant come from large language models (OpenAI, under BYU's license). The history checklist counts what the patient actually told the student; the other scores cite the transcript, and faculty can override any of them.</li>
-    </ul>
-  </div>
-  <div>
-    <h2>Known limits</h2>
-    <ul>
-      <li>Two practice cases so far, both drafts.</li>
-      <li>Up close, the video faces' mouths are a little softer than the rest of the face.</li>
-      <li>No hospital gowns, children, or child voices yet.</li>
-      <li>The exam-room timer is a guide; it doesn't end the encounter.</li>
-      <li>Coming next: prescriptions, results that come back at a later visit, instructors watching and steering a live encounter, test mode, and an oral presentation to an attending.</li>
-    </ul>
-  </div>
-</div>
-
-<footer>
-  Virtual Patient is a BYU Computer Science project with the BYU School of Medicine. Screenshots are from test copies of the site, with demo accounts and synthetic patients.
-</footer>
-</main>
-<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "305531ccfce04a32ac9e41992a17c5e2"}'></script><!-- End Cloudflare Web Analytics -->
+  <main>
+    <h1>The faculty guide has moved</h1>
+    <p>The one-page guide is now a full faculty guide, beside a student guide. If you are not sent there at once, use the button.</p>
+    <p><a class="button" href="faculty/">Open the faculty guide</a></p>
+    <p class="soft">Or start at the <a href="./">front page</a>, or open the <a href="student/">student guide</a>.</p>
+  </main>
 </body>
 </html>

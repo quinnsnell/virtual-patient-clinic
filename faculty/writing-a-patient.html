@@ -1,0 +1,359 @@
+<!DOCTYPE HTML>
+<html lang="en" class="light sidebar-visible" dir="ltr">
+    <head>
+        <!-- Book generated using mdBook -->
+        <meta charset="UTF-8">
+        <title>Writing a patient - Virtual Patient: faculty guide</title>
+
+
+        <!-- Custom HTML head -->
+
+        <meta name="description" content="How faculty, teaching assistants and administrators use Virtual Patient: writing patients, running classes, reviewing visits and grades.">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#ffffff">
+
+        <link rel="icon" href="favicon-de23e50b.svg">
+        <link rel="shortcut icon" href="favicon-8114d1fc.png">
+        <link rel="stylesheet" href="css/variables-8adf115d.css">
+        <link rel="stylesheet" href="css/general-e96d0476.css">
+        <link rel="stylesheet" href="css/chrome-d279d366.css">
+        <link rel="stylesheet" href="css/print-9e4910d8.css" media="print">
+
+        <!-- Fonts -->
+        <link rel="stylesheet" href="fonts/fonts-9644e21d.css">
+
+        <!-- Highlight.js Stylesheets -->
+        <link rel="stylesheet" id="mdbook-highlight-css" href="highlight-493f70e1.css">
+        <link rel="stylesheet" id="mdbook-tomorrow-night-css" href="tomorrow-night-4c0ae647.css">
+        <link rel="stylesheet" id="mdbook-ayu-highlight-css" href="ayu-highlight-3fdfc3ac.css">
+
+        <!-- Custom theme stylesheets -->
+        <link rel="stylesheet" href="../theme/guide.css">
+
+
+        <!-- Provide site root and default themes to javascript -->
+        <script>
+            const path_to_root = "";
+            const default_light_theme = "light";
+            const default_dark_theme = "navy";
+            window.path_to_searchindex_js = "searchindex-42607cba.js";
+        </script>
+        <!-- Start loading toc.js asap -->
+        <script src="toc-7266611a.js"></script>
+    </head>
+    <body>
+    <div id="mdbook-help-container">
+        <div id="mdbook-help-popup">
+            <h2 class="mdbook-help-title">Keyboard shortcuts</h2>
+            <div>
+                <p>Press <kbd>←</kbd> or <kbd>→</kbd> to navigate between chapters</p>
+                <p>Press <kbd>S</kbd> or <kbd>/</kbd> to search in the book</p>
+                <p>Press <kbd>?</kbd> to show this help</p>
+                <p>Press <kbd>Esc</kbd> to hide this help</p>
+            </div>
+        </div>
+    </div>
+    <div id="mdbook-body-container">
+        <!-- Work around some values being stored in localStorage wrapped in quotes -->
+        <script>
+            try {
+                let theme = localStorage.getItem('mdbook-theme');
+                let sidebar = localStorage.getItem('mdbook-sidebar');
+
+                if (theme.startsWith('"') && theme.endsWith('"')) {
+                    localStorage.setItem('mdbook-theme', theme.slice(1, theme.length - 1));
+                }
+
+                if (sidebar.startsWith('"') && sidebar.endsWith('"')) {
+                    localStorage.setItem('mdbook-sidebar', sidebar.slice(1, sidebar.length - 1));
+                }
+            } catch (e) { }
+        </script>
+
+        <!-- Set the theme before any content is loaded, prevents flash -->
+        <script>
+            const default_theme = window.matchMedia("(prefers-color-scheme: dark)").matches ? default_dark_theme : default_light_theme;
+            let theme;
+            try { theme = localStorage.getItem('mdbook-theme'); } catch(e) { }
+            if (theme === null || theme === undefined) { theme = default_theme; }
+            const html = document.documentElement;
+            html.classList.remove('light')
+            html.classList.add(theme);
+            html.classList.add("js");
+        </script>
+
+        <input type="checkbox" id="mdbook-sidebar-toggle-anchor" class="hidden">
+
+        <!-- Hide / unhide sidebar before it is displayed -->
+        <script>
+            let sidebar = null;
+            const sidebar_toggle = document.getElementById("mdbook-sidebar-toggle-anchor");
+            if (document.body.clientWidth >= 1080) {
+                try { sidebar = localStorage.getItem('mdbook-sidebar'); } catch(e) { }
+                sidebar = sidebar || 'visible';
+            } else {
+                sidebar = 'hidden';
+                sidebar_toggle.checked = false;
+            }
+            if (sidebar === 'visible') {
+                sidebar_toggle.checked = true;
+            } else {
+                html.classList.remove('sidebar-visible');
+            }
+        </script>
+
+        <nav id="mdbook-sidebar" class="sidebar" aria-label="Table of contents">
+            <!-- populated by js -->
+            <mdbook-sidebar-scrollbox class="sidebar-scrollbox"></mdbook-sidebar-scrollbox>
+            <noscript>
+                <iframe class="sidebar-iframe-outer" src="toc.html"></iframe>
+            </noscript>
+            <div id="mdbook-sidebar-resize-handle" class="sidebar-resize-handle">
+                <div class="sidebar-resize-indicator"></div>
+            </div>
+        </nav>
+
+        <div id="mdbook-page-wrapper" class="page-wrapper">
+
+            <div class="page">
+                <div id="mdbook-menu-bar-hover-placeholder"></div>
+                <div id="mdbook-menu-bar" class="menu-bar sticky">
+                    <div class="left-buttons">
+                        <label id="mdbook-sidebar-toggle" class="icon-button" for="mdbook-sidebar-toggle-anchor" title="Toggle Table of Contents" aria-label="Toggle Table of Contents" aria-controls="mdbook-sidebar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M0 96C0 78.3 14.3 64 32 64H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32C14.3 128 0 113.7 0 96zM0 256c0-17.7 14.3-32 32-32H416c17.7 0 32 14.3 32 32s-14.3 32-32 32H32c-17.7 0-32-14.3-32-32zM448 416c0 17.7-14.3 32-32 32H32c-17.7 0-32-14.3-32-32s14.3-32 32-32H416c17.7 0 32 14.3 32 32z"/></svg></span>
+                        </label>
+                        <button id="mdbook-theme-toggle" class="icon-button" type="button" title="Change theme" aria-label="Change theme" aria-haspopup="true" aria-expanded="false" aria-controls="mdbook-theme-list">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M371.3 367.1c27.3-3.9 51.9-19.4 67.2-42.9L600.2 74.1c12.6-19.5 9.4-45.3-7.6-61.2S549.7-4.4 531.1 9.6L294.4 187.2c-24 18-38.2 46.1-38.4 76.1L371.3 367.1zm-19.6 25.4l-116-104.4C175.9 290.3 128 339.6 128 400c0 3.9 .2 7.8 .6 11.6c1.8 17.5-10.2 36.4-27.8 36.4H96c-17.7 0-32 14.3-32 32s14.3 32 32 32H240c61.9 0 112-50.1 112-112c0-2.5-.1-5-.2-7.5z"/></svg></span>
+                        </button>
+                        <ul id="mdbook-theme-list" class="theme-popup" aria-label="Themes" role="menu">
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-default_theme">Auto</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-light">Light</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-rust">Rust</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-coal">Coal</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-navy">Navy</button></li>
+                            <li role="none"><button role="menuitem" class="theme" id="mdbook-theme-ayu">Ayu</button></li>
+                        </ul>
+                        <button id="mdbook-search-toggle" class="icon-button" type="button" title="Search (`/`)" aria-label="Toggle Searchbar" aria-expanded="false" aria-keyshortcuts="/ s" aria-controls="mdbook-searchbar">
+                            <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M416 208c0 45.9-14.9 88.3-40 122.7L502.6 457.4c12.5 12.5 12.5 32.8 0 45.3s-32.8 12.5-45.3 0L330.7 376c-34.4 25.2-76.8 40-122.7 40C93.1 416 0 322.9 0 208S93.1 0 208 0S416 93.1 416 208zM208 352c79.5 0 144-64.5 144-144s-64.5-144-144-144S64 128.5 64 208s64.5 144 144 144z"/></svg></span>
+                        </button>
+                    </div>
+
+                    <h1 class="menu-title">Virtual Patient: faculty guide</h1>
+
+                    <div class="right-buttons">
+                        <a href="print.html" title="Print this book" aria-label="Print this book">
+                            <span class=fa-svg id="print-button"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M128 0C92.7 0 64 28.7 64 64v96h64V64H354.7L384 93.3V160h64V93.3c0-17-6.7-33.3-18.7-45.3L400 18.7C388 6.7 371.7 0 354.7 0H128zM384 352v32 64H128V384 368 352H384zm64 32h32c17.7 0 32-14.3 32-32V256c0-35.3-28.7-64-64-64H64c-35.3 0-64 28.7-64 64v96c0 17.7 14.3 32 32 32H64v64c0 35.3 28.7 64 64 64H384c35.3 0 64-28.7 64-64V384zm-16-88c-13.3 0-24-10.7-24-24s10.7-24 24-24s24 10.7 24 24s-10.7 24-24 24z"/></svg></span>
+                        </a>
+
+                    </div>
+                </div>
+
+                <div id="mdbook-search-wrapper" class="hidden">
+                    <form id="mdbook-searchbar-outer" class="searchbar-outer">
+                        <div class="search-wrapper">
+                            <input type="search" id="mdbook-searchbar" name="searchbar" placeholder="Search this book ..." aria-controls="mdbook-searchresults-outer" aria-describedby="searchresults-header">
+                            <div class="spinner-wrapper">
+                                <span class=fa-svg id="fa-spin"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M304 48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zm0 416c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM48 304c26.5 0 48-21.5 48-48s-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48zm464-48c0-26.5-21.5-48-48-48s-48 21.5-48 48s21.5 48 48 48s48-21.5 48-48zM142.9 437c18.7-18.7 18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zm0-294.2c18.7-18.7 18.7-49.1 0-67.9S93.7 56.2 75 75s-18.7 49.1 0 67.9s49.1 18.7 67.9 0zM369.1 437c18.7 18.7 49.1 18.7 67.9 0s18.7-49.1 0-67.9s-49.1-18.7-67.9 0s-18.7 49.1 0 67.9z"/></svg></span>
+                            </div>
+                        </div>
+                    </form>
+                    <div id="mdbook-searchresults-outer" class="searchresults-outer hidden">
+                        <div id="mdbook-searchresults-header" class="searchresults-header"></div>
+                        <ul id="mdbook-searchresults">
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Apply ARIA attributes after the sidebar and the sidebar toggle button are added to the DOM -->
+                <script>
+                    document.getElementById('mdbook-sidebar-toggle').setAttribute('aria-expanded', sidebar === 'visible');
+                    document.getElementById('mdbook-sidebar').setAttribute('aria-hidden', sidebar !== 'visible');
+                    Array.from(document.querySelectorAll('#mdbook-sidebar a')).forEach(function(link) {
+                        link.setAttribute('tabIndex', sidebar === 'visible' ? 0 : -1);
+                    });
+                </script>
+
+                <div id="mdbook-content" class="content">
+                    <main>
+                        <h1 id="writing-a-patient"><a class="header" href="#writing-a-patient">Writing a patient</a></h1>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/writing-a-patient-editor-computer.png" alt="The case editor: the AI assistant at the top, the six steps on the left, the checks on the right."><span class="img-wrapper"><img src="shots/writing-a-patient-editor-computer.png" alt="The case editor: the AI assistant at the top, the six steps on the left, the checks on the right."></span></label></p>
+<p>A patient is a <em>case</em>: who they are, what they know, what an exam or test shows, and how a visit is graded. You write one in the <strong>case editor</strong>. Choose <strong>Cases</strong>, then <strong>New patient</strong>.</p>
+<blockquote>
+<p><strong>No real patient data.</strong> Invent the name, the history and the details. Case images must be de-identified teaching images. Never type anything about a real person.</p>
+</blockquote>
+<h2 id="two-ways-to-start"><a class="header" href="#two-ways-to-start">Two ways to start</a></h2>
+<p>You can mix them.</p>
+<ol>
+<li><strong>Describe the patient to the assistant.</strong> This is where most professors start.</li>
+<li><strong>Fill in the six steps yourself</strong>, in any order.</li>
+</ol>
+<h3 id="the-ai-assistant"><a class="header" href="#the-ai-assistant">The AI assistant</a></h3>
+<p>At the top of the editor is a box titled <strong>Describe the patient</strong> (on a saved case, <strong>Change this patient with AI</strong>). Tell it about the patient in a paragraph, the way you would dictate a note: who they are and why they came in. For example, “Maria Lopez, 34, a teacher with six weeks of morning headaches that wake her.”</p>
+<p>It works in two steps, because writing a whole patient takes a minute or two and a conversation should not wait.</p>
+<p><strong>Talk.</strong> Choose <strong>Send</strong>. The assistant answers in seconds, and asks a few questions at a time, as a colleague would taking a history. Talking never changes the steps below. When it has enough, it says so, and <strong>Build the patient</strong> turns blue. You can keep adding details.</p>
+<p><strong>Build.</strong> Choose <strong>Build the patient</strong>. It writes the whole patient into the six steps. This takes a minute or two, and the steps are locked until it is done so nothing you type is lost. Afterwards you see:</p>
+<ul>
+<li><strong>What changed</strong>,</li>
+<li><strong>Questions for you</strong>,</li>
+<li><strong>Worth a look</strong>, links that jump to the step and field to check,</li>
+<li><strong>Things I filled in: check these</strong>, the assistant’s own assumptions.</li>
+</ul>
+<p>If you do not like the result, choose <strong>Undo this change</strong>. To change the patient later, talk it over, then choose <strong>Update the patient</strong>.</p>
+<p><strong>Dictate.</strong> Choose <strong>Dictate</strong>, talk, then <strong>Stop dictating</strong>. The words land in the box so you can fix a misheard drug name before you send. The assistant reads its reply aloud after you dictate; untick <strong>Read replies aloud after I dictate</strong> to stop that, or choose <strong>Stop reading</strong>. Everything spoken is also in the chat as text. Your recording is not kept, only the words.</p>
+<p>The assistant is a language model. It can be wrong or invent things, so read what it built. You are the author.</p>
+<h2 id="the-six-steps"><a class="header" href="#the-six-steps">The six steps</a></h2>
+<p>The steps are listed down the left. Click one, or use <strong>Next</strong>. A tag beside each says how much is left (“2 to do”), and a check mark means it is done. Your work saves itself.</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Step</th><th>What goes in it</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>1. The case</strong></td><td>Title (students see it, so never the diagnosis), a summary for faculty, specialty, learner level, time limit, how labs show, test menu, parts of the encounter, learning objectives, tags, faculty notes, and optional test packs.</td></tr>
+<tr><td><strong>2. Who the patient is</strong></td><td>Name, age, sex, occupation, background, personality, how they feel and talk. Allergies. Five behavior dials. What they think and fear. Their <strong>voice</strong> and <strong>face</strong>, with a preview.</td></tr>
+<tr><td><strong>3. The door chart</strong></td><td>What the student reads before going in: <strong>Reason for visit</strong> (it must not give away the diagnosis), <strong>Setting</strong>, and <strong>Triage vitals</strong>.</td></tr>
+<tr><td><strong>4. The condition</strong></td><td>The diagnosis (never shown to students), chief complaint, the opening statement, the <strong>Facts</strong> the patient knows, and the <strong>Results</strong> of exams and tests.</td></tr>
+<tr><td><strong>5. Grading</strong></td><td>What each part is worth, the needed tests and budget, prescribing, the checklist, the expected differential, key management points and teaching points.</td></tr>
+<tr><td><strong>6. Sign-off</strong></td><td>Who signed off on this version. See <a href="sign-off.html">Signing off</a>.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Most fields have a hint. Rarely used ones sit behind an <strong>Advanced</strong> fold.</p>
+<h3 id="step-1-the-case"><a class="header" href="#step-1-the-case">Step 1: the case</a></h3>
+<ul>
+<li><strong>Time limit (minutes)</strong>: the total time in the room across visits. Empty means no timer. On an assignment, a minute past the limit the room refuses new turns and orders, the wrap-up stays open 10 more minutes, then the visit ends. In practice the clock is only a guide.</li>
+<li><strong>How labs show</strong>: <strong>Ranges and H/L flags</strong>, or <strong>Values only</strong>. An assignment can override it.</li>
+<li><strong>Test menu</strong>: <strong>Show the tests, as cards by type</strong>, or <strong>Search only: students name what they want</strong>. An assignment can override it.</li>
+<li><strong>Parts of the encounter</strong>: History is always on. You can turn on or off Exam, Orders and Wrap-up.</li>
+<li><strong>Test packs</strong>: extra tests on this case’s menu: Pediatric, Emergency or Obstetric.</li>
+</ul>
+<h3 id="step-2-who-the-patient-is"><a class="header" href="#step-2-who-the-patient-is">Step 2: who the patient is</a></h3>
+<p>The five dials run from 1 to 5, and 3 is an ordinary patient: <strong>Talkativeness</strong>, <strong>Forthcoming</strong>, <strong>Assertiveness</strong>, <strong>Emotional intensity</strong> and <strong>Patience</strong>. On <strong>Forthcoming</strong>, 1 means the patient needs a specific question for every fact. <strong>Patience</strong> is how they take being rushed or interrupted.</p>
+<p><strong>Sex</strong> also picks women’s lab ranges. Give a <strong>Weight (kg)</strong> for a child if the case lists drugs, so doses can be checked.</p>
+<p>The <strong>Voice and face</strong> pickers let you listen and watch before you save. A video or 3D patient shows the mood the conversation puts them in. An administrator can turn mood off for the whole site.</p>
+<p><strong>Other people in the room</strong> (a parent, a spouse, an interpreter) is marked <strong>Not used by students yet</strong>. You can fill it in, but the patient speaks alone for now.</p>
+<h3 id="step-4-facts-and-when-the-patient-says-them"><a class="header" href="#step-4-facts-and-when-the-patient-says-them">Step 4: facts, and when the patient says them</a></h3>
+<p>Each fact has a <strong>Category</strong> (history of present illness, medications, family history and so on), a <strong>Topic</strong> (what a question must be about), and <strong>What the patient says, in their words</strong>. The key choice is <strong>When they’ll say it</strong>:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>Setting</th><th>In the app</th><th>What it means</th></tr>
+</thead>
+<tbody>
+<tr><td><strong>Volunteers it</strong></td><td><code>volunteer</code></td><td>The patient brings it up without being asked.</td></tr>
+<tr><td><strong>When asked</strong></td><td><code>on_ask</code></td><td>The student must ask about the topic.</td></tr>
+<tr><td><strong>When asked directly, with rapport</strong></td><td><code>trust</code></td><td>The student must ask directly <em>and</em> have built rapport first. A cold or rushed question gets a milder answer, and the fact does not count until it comes out.</td></tr>
+</tbody>
+</table>
+</div>
+<p>Use the third kind for what a real patient hides at first: alcohol, a worry, a family secret. It is what makes the history score reward good interviewing, not just good questions.</p>
+<p>The history checklist counts a fact when the patient <em>actually revealed it</em> during the visit, so be generous with facts. A question the case does not cover gets an improvised answer and is flagged to you on a review page under “Case gaps”, so you can add the fact later.</p>
+<h3 id="step-4-exam-and-test-results"><a class="header" href="#step-4-exam-and-test-results">Step 4: exam and test results</a></h3>
+<p><strong>Add a row only where a result differs from normal.</strong> Anything you do not list comes back with the standard menu’s normal result. The same menu of about 80 exams, labs and imaging is used for every case, so the menu never hints at the diagnosis.</p>
+<p>Pick the <strong>Test</strong> from the menu. Write a <strong>Written result</strong>, and for a lab add the <strong>Values that differ from normal</strong>. A box titled <strong>What the student sees</strong> previews the lab with its flags and ranges as the patient’s sex and age set them. You can set a result to come back <strong>As soon as it’s ordered</strong> or <strong>At the next visit</strong>.</p>
+<p>Images (such as an X-ray) attach to a result. Students see an image only after they order that test. You must confirm each image has no patient information, including text burned into the picture, and record its source and license.</p>
+<h3 id="step-5-grading"><a class="header" href="#step-5-grading">Step 5: grading</a></h3>
+<p><label class="checkbox-label"><input class="checkbox-img" type="checkbox"><img src="shots/writing-a-patient-grading-computer.png" alt="Step 5, Grading: what each section is worth, needed tests and the budget."><span class="img-wrapper"><img src="shots/writing-a-patient-grading-computer.png" alt="Step 5, Grading: what each section is worth, needed tests and the budget."></span></label></p>
+<p><strong>What each section is worth</strong> is a percent for the <strong>History checklist</strong>, <strong>Communication</strong>, <strong>Clinical reasoning</strong>, <strong>Workup</strong>, <strong>Follow-up</strong>, <strong>Treatment plan</strong> and <strong>Prescribing</strong>. They should add up to 100. A section that cannot be scored on a visit is dropped and the others fill its share.</p>
+<p><strong>Needed tests.</strong> Mark only the tests a competent student would order. They earn credit and set the test budget at Medicare prices. A running box shows <strong>Needed tests</strong>, <strong>Room to explore</strong> and <strong>Budget</strong>. Any other test may be ordered and costs points only if the student’s total goes over the budget. Students see the budget only in their feedback.</p>
+<p><strong>Prescribing.</strong> List <strong>Needed drugs</strong>, each with the lowest and highest right dose, the unit, and the routes that count. List <strong>Wrong drugs</strong> with points off. A drug the patient is allergic to costs points without being listed. Prescribing counts only if you give it a percent above. Each needed drug earns half for the drug, about a third for the dose, and the rest for the route. The app’s drug list has usual doses, but some are marked <strong>Draft, not yet reviewed by faculty</strong>. Give the right range yourself to be sure. Nothing warns the student at order time.</p>
+<p><strong>Checklist.</strong> Each item has <strong>What to ask</strong>, the <strong>Facts that count</strong>, and <strong>Must not miss</strong> for critical items. Add <strong>Expected differential</strong> (scores reasoning), <strong>Key management points</strong> (score the treatment plan; with none, there is no plan score) and <strong>Teaching points</strong> (shown with released feedback).</p>
+<h2 id="what-students-lose-if-a-part-is-empty"><a class="header" href="#what-students-lose-if-a-part-is-empty">What students lose if a part is empty</a></h2>
+<p>The editor never blocks you for leaving something out, but it tells you the cost. The <strong>If you save now</strong> box under the steps and the <strong>Checks</strong> panel say it in plain words:</p>
+<div class="table-wrapper">
+<table>
+<thead>
+<tr><th>If this is empty</th><th>Students get</th></tr>
+</thead>
+<tbody>
+<tr><td>Facts</td><td>A patient with nothing to reveal who says “I’m not sure” to most questions.</td></tr>
+<tr><td>Results</td><td>Every exam and test comes back normal.</td></tr>
+<tr><td>Checklist</td><td>An unscored history, and no feedback on what they missed. Its share moves to the other sections.</td></tr>
+<tr><td>Needed tests</td><td>An unscored workup and no test budget.</td></tr>
+<tr><td>Expected differential</td><td>Clinical reasoning scored against nothing, so the score means much less.</td></tr>
+<tr><td>Key management points</td><td>No plan score.</td></tr>
+<tr><td>Teaching points</td><td>No teaching points in the feedback.</td></tr>
+</tbody>
+</table>
+</div>
+<p><strong>Checks</strong> also lists <strong>things to fix before you can save</strong> (click one to jump to the field) and <strong>Worth a look (you can still save)</strong> advice, such as a needed test with no finding, percentages that do not add to 100, or a lab value that does not fit a related one. Choose <strong>Check</strong> to run the checks on the server.</p>
+<h2 id="saving"><a class="header" href="#saving">Saving</a></h2>
+<p>Your work saves itself as a private <strong>draft</strong> a moment after you stop typing, with no checks. You can stop and carry on from any computer. A draft is yours alone, and appears under <strong>Your unfinished patients</strong> in the case library.</p>
+<p>A draft is not the case. Nothing reaches the library until you choose <strong>Create case</strong> (a new patient) or <strong>Save new version</strong> (a saved case) in the bar at the bottom. <strong>Discard draft</strong> throws it away.</p>
+<ul>
+<li>A new case is saved as a draft case. A saved case becomes a new version, and goes back to <strong>Draft</strong> until it is signed off again.</li>
+<li><strong>Show in the student practice library</strong> puts an approved case in the students’ practice clinic.</li>
+<li>If a colleague saved a newer version first, your draft cannot be saved over it. The editor says so, and offers <strong>Start again from the newest version</strong>.</li>
+<li>The library is shared, so any faculty member can open and edit any case.</li>
+</ul>
+<p>Under <strong>The whole case (YAML)</strong> the same case is shown as text, including anything the forms do not cover. You rarely need it.</p>
+<h2 id="case-files"><a class="header" href="#case-files">Case files</a></h2>
+<p>A case can be saved as a file and imported again. This is for backups, moving a case between sites, and outside tools.</p>
+<ul>
+<li><strong>Download case file</strong> (on a case’s page or in the editor) saves the last saved version as a <code>.case.yaml</code>, or a <code>.case.zip</code> if it has images.</li>
+<li><strong>Import case file</strong> in the library checks the file and shows what it will do: create a new case, or save a new version of the case with the same id. Nothing is saved until you confirm. If the file has images you must confirm they are de-identified. An import is always a draft.</li>
+</ul>
+<h2 id="before-you-hand-it-over"><a class="header" href="#before-you-hand-it-over">Before you hand it over</a></h2>
+<ol>
+<li>Choose <strong>Check</strong> and clear the <strong>things to fix</strong>.</li>
+<li><strong>Try it</strong> yourself (see <a href="case-library.html#try-a-case-yourself">The case library</a>).</li>
+<li>Save, then <a href="sign-off.html">sign off</a>.</li>
+</ol>
+
+                    </main>
+
+                    <nav class="nav-wrapper" aria-label="Page navigation">
+                        <!-- Mobile navigation buttons -->
+                            <a rel="prev" href="case-library.html" class="mobile-nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                            </a>
+
+                            <a rel="next prefetch" href="sign-off.html" class="mobile-nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                                <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                            </a>
+
+                        <div style="clear: both"></div>
+                    </nav>
+                </div>
+            </div>
+
+            <nav class="nav-wide-wrapper" aria-label="Page navigation">
+                    <a rel="prev" href="case-library.html" class="nav-chapters previous" title="Previous chapter" aria-label="Previous chapter" aria-keyshortcuts="Left">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M41.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l160 160c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L109.3 256 246.6 118.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-160 160z"/></svg></span>
+                    </a>
+
+                    <a rel="next prefetch" href="sign-off.html" class="nav-chapters next" title="Next chapter" aria-label="Next chapter" aria-keyshortcuts="Right">
+                        <span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M278.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-160 160c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L210.7 256 73.4 118.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l160 160z"/></svg></span>
+                    </a>
+            </nav>
+
+        </div>
+
+        <template id=fa-eye><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 576 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M288 32c-80.8 0-145.5 36.8-192.6 80.6C48.6 156 17.3 208 2.5 243.7c-3.3 7.9-3.3 16.7 0 24.6C17.3 304 48.6 356 95.4 399.4C142.5 443.2 207.2 480 288 480s145.5-36.8 192.6-80.6c46.8-43.5 78.1-95.4 93-131.1c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C433.5 68.8 368.8 32 288 32zM432 256c0 79.5-64.5 144-144 144s-144-64.5-144-144s64.5-144 144-144s144 64.5 144 144zM288 192c0 35.3-28.7 64-64 64c-11.5 0-22.3-3-31.6-8.4c-.2 2.8-.4 5.5-.4 8.4c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6z"/></svg></span></template>
+        <template id=fa-eye-slash><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M38.8 5.1C28.4-3.1 13.3-1.2 5.1 9.2S-1.2 34.7 9.2 42.9l592 464c10.4 8.2 25.5 6.3 33.7-4.1s6.3-25.5-4.1-33.7L525.6 386.7c39.6-40.6 66.4-86.1 79.9-118.4c3.3-7.9 3.3-16.7 0-24.6c-14.9-35.7-46.2-87.7-93-131.1C465.5 68.8 400.8 32 320 32c-68.2 0-125 26.3-169.3 60.8L38.8 5.1zM223.1 149.5C248.6 126.2 282.7 112 320 112c79.5 0 144 64.5 144 144c0 24.9-6.3 48.3-17.4 68.7L408 294.5c5.2-11.8 8-24.8 8-38.5c0-53-43-96-96-96c-2.8 0-5.6 .1-8.4 .4c5.3 9.3 8.4 20.1 8.4 31.6c0 10.2-2.4 19.8-6.6 28.3l-90.3-70.8zm223.1 298L373 389.9c-16.4 6.5-34.3 10.1-53 10.1c-79.5 0-144-64.5-144-144c0-6.9 .5-13.6 1.4-20.2L83.1 161.5C60.3 191.2 44 220.8 34.5 243.7c-3.3 7.9-3.3 16.7 0 24.6c14.9 35.7 46.2 87.7 93 131.1C174.5 443.2 239.2 480 320 480c47.8 0 89.9-12.9 126.2-32.5z"/></svg></span></template>
+        <template id=fa-copy><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M502.6 70.63l-61.25-61.25C435.4 3.371 427.2 0 418.7 0H255.1c-35.35 0-64 28.66-64 64l.0195 256C192 355.4 220.7 384 256 384h192c35.2 0 64-28.8 64-64V93.25C512 84.77 508.6 76.63 502.6 70.63zM464 320c0 8.836-7.164 16-16 16H255.1c-8.838 0-16-7.164-16-16L239.1 64.13c0-8.836 7.164-16 16-16h128L384 96c0 17.67 14.33 32 32 32h47.1V320zM272 448c0 8.836-7.164 16-16 16H63.1c-8.838 0-16-7.164-16-16L47.98 192.1c0-8.836 7.164-16 16-16H160V128H63.99c-35.35 0-64 28.65-64 64l.0098 256C.002 483.3 28.66 512 64 512h192c35.2 0 64-28.8 64-64v-32h-47.1L272 448z"/></svg></span></template>
+        <template id=fa-play><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 384 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M73 39c-14.8-9.1-33.4-9.4-48.5-.9S0 62.6 0 80V432c0 17.4 9.4 33.4 24.5 41.9s33.7 8.1 48.5-.9L361 297c14.3-8.7 23-24.2 23-41s-8.7-32.2-23-41L73 39z"/></svg></span></template>
+        <template id=fa-clock-rotate-left><span class=fa-svg><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 6.2.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2022 Fonticons, Inc. --><path d="M75 75L41 41C25.9 25.9 0 36.6 0 57.9V168c0 13.3 10.7 24 24 24H134.1c21.4 0 32.1-25.9 17-41l-30.8-30.8C155 85.5 203 64 256 64c106 0 192 86 192 192s-86 192-192 192c-40.8 0-78.6-12.7-109.7-34.4c-14.5-10.1-34.4-6.6-44.6 7.9s-6.6 34.4 7.9 44.6C151.2 495 201.7 512 256 512c141.4 0 256-114.6 256-256S397.4 0 256 0C185.3 0 121.3 28.7 75 75zm181 53c-13.3 0-24 10.7-24 24V256c0 6.4 2.5 12.5 7 17l72 72c9.4 9.4 24.6 9.4 33.9 0s9.4-24.6 0-33.9l-65-65V152c0-13.3-10.7-24-24-24z"/></svg></span></template>
+
+
+
+        <script>
+            window.playground_copyable = true;
+        </script>
+
+
+        <script src="elasticlunr-ef4e11c1.min.js"></script>
+        <script src="mark-09e88c2c.min.js"></script>
+        <script src="searcher-09f2665d.js"></script>
+
+        <script src="clipboard-1626706a.min.js"></script>
+        <script src="highlight-abc7f01d.js"></script>
+        <script src="book-609e4cb8.js"></script>
+
+        <!-- Custom JS scripts -->
+
+
+
+    </div>
+    </body>
+</html>

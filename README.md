@@ -1,5 +1,5 @@
-# Virtual Patient
+# Virtual Patient: guides and front page
 
-A short public introduction to the BYU School of Medicine Virtual Patient pilot, and a guide for faculty, published at https://quinnsnell.github.io/virtual-patient-clinic/.
-
-Screenshots are from the app's staging site, with demo accounts and synthetic patients.
+Published from [byu-ml-capstone/VirtualPatient](https://github.com/byu-ml-capstone/VirtualPatient) `docs/guides/` (main at
+8c4dcd5) by `tools/publish-guides.sh`. Don't edit here: change the source
+there and publish again. Served at https://quinnsnell.github.io/virtual-patient-clinic/.
