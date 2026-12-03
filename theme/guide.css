@@ -12,13 +12,18 @@
  * `preferred-dark-theme` navy, so a phone set to dark mode gets the dark
  * palette; the theme button still offers all five, and each gets the app's
  * colours of its kind.
+ *
+ * Sizes: mdBook sets `html { font-size: 62.5% }`, so here 1rem is 10px, not
+ * the browser's 16px. Write rems for that (1.7rem is 17px). The first
+ * release used 16px rems and every size came out at 60%: tiny text in a
+ * 460px column (Quinn, 2026-12-02).
  */
 @import url("https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;600;700&family=Source+Serif+4:opsz,wght@8..60,500;8..60,600&display=swap");
 
 :root {
   --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
   --sans: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
-  --content-max-width: 46rem;
+  --content-max-width: 73.6rem;
   --g-navy: #002e5d;
   --g-navy-600: #1d4b7a;
   --g-navy-050: #e6edf4;
@@ -114,20 +119,20 @@ html.coal, html.navy, html.ayu {
 
 html { font-family: var(--sans); }
 body { font-family: var(--sans); background: var(--bg); color: var(--fg); }
-.content main { font-size: 1.0625rem; line-height: 1.65; }
+.content main { font-size: 1.7rem; line-height: 1.65; }
 .content p, .content li { overflow-wrap: break-word; }
 
 /* The app's headings: serif, navy on light, light blue on dark. */
 h1, h2, h3, h4, .menu-title { font-family: var(--serif); font-weight: 600; line-height: 1.2; color: var(--g-heading); }
-h1 { font-size: 2.1rem; margin-top: 0.5em; }
-h2 { font-size: 1.5rem; margin-top: 1.8em; padding-bottom: 0.25em; border-bottom: 1px solid var(--g-rule-now); }
-h3 { font-size: 1.2rem; }
+h1 { font-size: 3.36rem; margin-top: 0.5em; }
+h2 { font-size: 2.4rem; margin-top: 1.8em; padding-bottom: 0.25em; border-bottom: 1px solid var(--g-rule-now); }
+h3 { font-size: 1.92rem; }
 .content h1 a.header, .content h2 a.header, .content h3 a.header, .content h4 a.header { color: inherit; }
 
 /* The top bar is navy in the app; keep the chapter's bar quiet and paper-coloured. */
 #menu-bar { background: var(--bg); border-bottom: 1px solid var(--g-rule-now); }
-.menu-title { color: var(--g-heading); font-size: 1.25rem; }
-.sidebar { font-size: 0.95rem; }
+.menu-title { color: var(--g-heading); font-size: 2rem; }
+.sidebar { font-size: 1.52rem; }
 .chapter li.chapter-item { margin-block-start: 0.5em; }
 .chapter li a.active { font-weight: 600; }
 
@@ -137,17 +142,17 @@ a { color: var(--links); text-underline-offset: 0.15em; }
 /* Screenshots: a phone's is narrow and a computer's wide, both framed like the app's panels. */
 .content img { max-width: 100%; height: auto; }
 .content img[src*="shots/"] {
-  display: block; margin: 1rem 0; border: 1px solid var(--g-rule-now); border-radius: var(--g-radius);
+  display: block; margin: 1.6rem 0; border: 1px solid var(--g-rule-now); border-radius: var(--g-radius);
   background: var(--g-card-bg); box-shadow: 0 6px 24px rgba(0, 46, 93, 0.12);
 }
-.content img[src*="-phone.png"] { max-width: min(100%, 19rem); }
+.content img[src*="-phone.png"] { max-width: min(100%, 30.4rem); }
 .content img[src*="-computer.png"] { width: 100%; }
-.content figure { margin: 1.25rem 0; }
-.content figcaption, .content em.caption { color: var(--sidebar-non-existant); font-size: 0.9rem; }
+.content figure { margin: 2rem 0; }
+.content figcaption, .content em.caption { color: var(--sidebar-non-existant); font-size: 1.44rem; }
 
 /* Callouts: a sage note, and an amber one for what needs attention (blockquote starting "Warning" or "Heads up"). */
 .content blockquote {
-  margin: 1.25rem 0; padding: 0.75rem 1.1rem; border: 1px solid var(--g-rule-now); border-left: 4px solid var(--quote-border);
+  margin: 2rem 0; padding: 1.2rem 1.76rem; border: 1px solid var(--g-rule-now); border-left: 4px solid var(--quote-border);
   border-radius: 0 var(--g-radius) var(--g-radius) 0; background: var(--g-note-bg); color: var(--g-note-ink);
 }
 .content blockquote p { margin: 0.4em 0; }
@@ -156,7 +161,7 @@ a { color: var(--links); text-underline-offset: 0.15em; }
 
 /* Tables scroll inside themselves; the page never scrolls sideways. */
 .content table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; }
-.content table td, .content table th { padding: 0.5rem 0.75rem; border: 1px solid var(--table-border-color); }
+.content table td, .content table th { padding: 0.8rem 1.2rem; border: 1px solid var(--table-border-color); }
 .content table thead th { font-family: var(--sans); background: var(--table-header-bg); }
 .content pre { max-width: 100%; overflow-x: auto; border-radius: 8px; }
 :not(pre) > code { color: var(--inline-code-color); }
@@ -166,9 +171,9 @@ a { color: var(--links); text-underline-offset: 0.15em; }
 
 /* A phone: more room for the text, bigger taps. */
 @media (max-width: 600px) {
-  .content main { font-size: 1.03rem; }
-  h1 { font-size: 1.75rem; }
-  .sidebar .chapter li a { display: block; padding: 0.3rem 0; }
+  .content main { font-size: 1.648rem; }
+  h1 { font-size: 2.8rem; }
+  .sidebar .chapter li a { display: block; padding: 0.48rem 0; }
   .nav-chapters { min-width: 44px; }
 }
 
